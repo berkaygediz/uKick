@@ -2,7 +2,6 @@
 
 import { normalizeData } from "./utils.js";
 
-// Filtreleme için: lokal + remote birleşik okunur (gizleme kararı bunu kullanır).
 function readBlockedList(storageKey, subscriptionType) {
   return new Promise((resolve) => {
     browser.storage.local.get([storageKey, "remoteSubscriptions"], (result) => {
@@ -11,13 +10,14 @@ function readBlockedList(storageKey, subscriptionType) {
         const remote = (result.remoteSubscriptions || [])
           .filter((s) => s.type === subscriptionType && Array.isArray(s.data))
           .flatMap((s) => s.data);
-        resolve([...new Set([...local, ...remote])].map(normalizeData));
+        resolve([...new Set([...local, ...remote].map(normalizeData))]);
       } catch {
         resolve([]);
       }
     });
   });
 }
+
 function readLocalList(storageKey) {
   return new Promise((resolve) => {
     browser.storage.local.get([storageKey], (result) => {

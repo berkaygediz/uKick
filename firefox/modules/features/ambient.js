@@ -7,7 +7,7 @@ const CFG = {
   fps: 12,
   spread: 2.2,
   scrim: 0.3,
-  width: 384,
+  width: 640,
 };
 
 let started = false;
@@ -96,7 +96,7 @@ function ensureTiny(bandAspect) {
   const w =
     CFG.blur <= 4
       ? 0
-      : Math.max(48, Math.min(288, Math.round(3840 / CFG.blur)));
+      : Math.max(128, Math.min(640, Math.round(19200 / CFG.blur)));
   if (!w) {
     tiny = null;
     tinyX = null;

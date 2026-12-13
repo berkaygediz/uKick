@@ -171,13 +171,35 @@ function ensureButton() {
 
   timer = setInterval(() => {
     const wrapper = document.getElementById("ukick-channel-toggles");
-    if (wrapper && btn.parentElement !== wrapper) applyInlinePlacement(wrapper);
-    else if (!wrapper && btn.parentElement !== document.documentElement)
-      applyFloatingPlacement();
-    if (btn.classList.contains("floating"))
-      btn.classList.toggle("show", !!findVideo());
+    if (wrapper) {
+      if (btn.parentElement !== wrapper) applyInlinePlacement(wrapper);
+    } else if (!isChannelPage() && !!findVideo()) {
+      if (btn.parentElement !== document.documentElement)
+        applyFloatingPlacement();
+      btn.classList.add("show");
+    } else if (btn.classList.contains("floating")) {
+      btn.classList.remove("show");
+    }
     refreshTitle();
   }, 2000);
+}
+
+function isChannelPage() {
+  const p = (location.pathname || "").split("/").filter(Boolean);
+  if (p.length !== 1) return false;
+  return ![
+    "videos",
+    "clips",
+    "popout",
+    "category",
+    "categories",
+    "search",
+    "browse",
+    "following",
+    "events",
+    "terms-of-service",
+    "privacy-policy",
+  ].includes(p[0].toLowerCase());
 }
 
 function refreshTitle() {

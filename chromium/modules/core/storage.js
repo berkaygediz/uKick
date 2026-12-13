@@ -10,7 +10,7 @@ function readBlockedList(storageKey, subscriptionType) {
         const remote = (result.remoteSubscriptions || [])
           .filter((s) => s.type === subscriptionType && Array.isArray(s.data))
           .flatMap((s) => s.data);
-        resolve([...new Set([...local, ...remote])].map(normalizeData));
+        resolve([...new Set([...local, ...remote].map(normalizeData))]);
       } catch {
         resolve([]);
       }

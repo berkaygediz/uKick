@@ -30,7 +30,7 @@ let paletteStyleTag = null,
   paletteObserver = null,
   isPaletteRunning = false;
 
-function hexToHsl(hex) {
+export function hexToHsl(hex) {
   let result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   if (!result) return { h: 0, s: 0, l: 0 };
   let r = parseInt(result[1], 16) / 255,
@@ -62,7 +62,7 @@ function hexToHsl(hex) {
   return { h: h * 360, s: s * 100, l: l * 100 };
 }
 
-function getLogoFilter(targetHex) {
+export function getLogoFilter(targetHex) {
   const target = hexToHsl(targetHex);
   if (target.s < 15) return `grayscale(1) brightness(${target.l / 50})`;
   return `hue-rotate(${target.h - 101}deg) saturate(${target.s / 98}) brightness(${target.l / 54})`;

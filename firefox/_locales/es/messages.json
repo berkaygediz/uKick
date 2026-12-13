@@ -22,9 +22,6 @@
     "popup_filtering": {
         "message": "Filtrado"
     },
-    "popup_status": {
-        "message": "Estado"
-    },
     "popup_channels": {
         "message": "Canales"
     },
@@ -151,12 +148,6 @@
     "options_sub_updating": {
         "message": "Sincronizando..."
     },
-    "options_sub_updated": {
-        "message": "¡Hecho!"
-    },
-    "options_sub_update_error": {
-        "message": "¡Error!"
-    },
     "alert_duplicate_url": {
         "message": "Esta URL ya existe."
     },
@@ -211,23 +202,11 @@
     "btn_remove": {
         "message": "Eliminar"
     },
-    "options_add_all": {
-        "message": "Añadir todo"
-    },
-    "suggestion_missing_items": {
-        "message": " elementos faltantes en la lista precargada."
-    },
-    "suggestion_items_count": {
-        "message": " elementos."
-    },
-    "error_loading_suggestions": {
-        "message": "Error al cargar sugerencias:"
-    },
     "options_integrations": {
         "message": "Integraciones"
     },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
+    "int_meshranium_exp": {
+        "message": "Meshranium"
     },
     "int_action_documentize": {
         "message": "Documentar"
@@ -253,21 +232,6 @@
     "int_config_title": {
         "message": "Configurar"
     },
-    "int_config_desktop": {
-        "message": "Escritorio"
-    },
-    "int_config_desktop_li1": {
-        "message": "Aplicaciones de la última versión instaladas"
-    },
-    "int_config_desktop_li2": {
-        "message": "Host de mensajería nativa registrado"
-    },
-    "int_config_mobile": {
-        "message": "Móvil"
-    },
-    "int_config_mobile_p": {
-        "message": "La aplicación OpenLapis Connect llegará pronto."
-    },
     "overlay_users": {
         "message": "Usuarios"
     },
@@ -290,15 +254,6 @@
     },
     "btn_unblock_category": {
         "message": "Mostrar categoría"
-    },
-    "platform_web": {
-        "message": "Web (kick.com)"
-    },
-    "platform_webos": {
-        "message": "webOS (webos.kick.com)"
-    },
-    "platform_tizen": {
-        "message": "Tizen (tizen.kick.com)"
     },
     "options_screenshot": {
         "message": "Captura de pantalla"
@@ -377,5 +332,104 @@
     },
     "btn_reset_defaults": {
         "message": "Restablecer valores predeterminados"
+    },
+    "int_soon": {
+        "message": "Pronto"
+    },
+    "int_btn_mobile": {
+        "message": "Enviar (Móvil)"
+    },
+    "int_status_connected": {
+        "message": "Meshranium Connect conectado."
+    },
+    "int_status_no_permission": {
+        "message": "No se concedió el permiso de mensajería nativa."
+    },
+    "int_status_host_missing": {
+        "message": "El host nativo no está instalado o autorizado."
+    },
+    "int_status_mobile": {
+        "message": "Transferencia móvil lista."
+    },
+    "int_config_desktop": {
+        "message": "Escritorio"
+    },
+    "int_config_desktop_li1": {
+        "message": "Instala Meshranium Connect en este ordenador"
+    },
+    "int_config_desktop_li2": {
+        "message": "Inícialo y mantenlo en la bandeja del sistema"
+    },
+    "int_config_desktop_li3": {
+        "message": "Esta extensión se conecta a él automáticamente"
+    },
+    "int_config_mobile": {
+        "message": "Móvil"
+    },
+    "int_config_mobile_p": {
+        "message": "Instala Meshranium Mobile en tu teléfono"
+    },
+    "int_config_mobile_li2": {
+        "message": "Empareja una vez con un código de Meshranium Connect"
+    },
+    "int_state_online": {
+        "message": "Conectado"
+    },
+    "int_state_offline": {
+        "message": "Sin conexión"
+    },
+    "int_state_disabled": {
+        "message": "Desactivado"
+    },
+    "int_state_checking": {
+        "message": "Comprobando..."
+    },
+
+    "options_export_subs": {
+        "message": "Exportar suscripciones"
+    },
+
+    "options_import_subs": {
+        "message": "Importar suscripciones"
+    },
+
+    "alert_sub_import_success": {
+        "message": "Suscripciones importadas."
+    },
+
+    "alert_sub_import_invalid": {
+        "message": "Archivo de suscripciones no válido."
+    },
+
+    "options_sort_default": {
+        "message": "Predeterminado"
+    },
+
+    "options_sort_az": {
+        "message": "A-Z"
+    },
+
+    "options_sort_za": {
+        "message": "Z-A"
+    },
+
+    "options_add_tag": {
+        "message": "Añadir etiqueta"
+    },
+
+    "options_search": {
+        "message": "Buscar..."
+    },
+
+    "sub_type_channels": {
+        "message": "Canales"
+    },
+
+    "sub_type_categories": {
+        "message": "Categorías"
+    },
+
+    "sub_type_tags": {
+        "message": "Etiquetas"
     }
 }

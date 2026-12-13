@@ -8,7 +8,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     channelsLabel: browser.i18n.getMessage("popup_channels"),
     categoriesLabel: browser.i18n.getMessage("popup_categories"),
     tagsLabel: browser.i18n.getMessage("popup_tags"),
-    hideBlockButtonsLabel: browser.i18n.getMessage("options_hide_block_buttons"),
+    hideBlockButtonsLabel: browser.i18n.getMessage(
+      "options_hide_block_buttons",
+    ),
     hoverBlockButtonsLabel: browser.i18n.getMessage(
       "options_hover_block_buttons",
     ),

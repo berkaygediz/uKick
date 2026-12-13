@@ -22,9 +22,6 @@
     "popup_filtering": {
         "message": "フィルタリング"
     },
-    "popup_status": {
-        "message": "ステータス"
-    },
     "popup_channels": {
         "message": "チャンネル"
     },
@@ -151,12 +148,6 @@
     "options_sub_updating": {
         "message": "同期中..."
     },
-    "options_sub_updated": {
-        "message": "完了！"
-    },
-    "options_sub_update_error": {
-        "message": "エラー！"
-    },
     "alert_duplicate_url": {
         "message": "このURLは既に存在します。"
     },
@@ -211,23 +202,11 @@
     "btn_remove": {
         "message": "削除"
     },
-    "options_add_all": {
-        "message": "すべて追加"
-    },
-    "suggestion_missing_items": {
-        "message": " 件のプリロードリストにないアイテム。"
-    },
-    "suggestion_items_count": {
-        "message": " 件のアイテム。"
-    },
-    "error_loading_suggestions": {
-        "message": "提案の読み込みエラー："
-    },
     "options_integrations": {
         "message": "統合"
     },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
+    "int_meshranium_exp": {
+        "message": "Meshranium"
     },
     "int_action_documentize": {
         "message": "ドキュメント化"
@@ -251,22 +230,7 @@
         "message": "プッシュ"
     },
     "int_config_title": {
-        "message": "構成"
-    },
-    "int_config_desktop": {
-        "message": "デスクトップ"
-    },
-    "int_config_desktop_li1": {
-        "message": "最新バージョンのアプリがインストールされている"
-    },
-    "int_config_desktop_li2": {
-        "message": "ネイティブメッセージングホストが登録されている"
-    },
-    "int_config_mobile": {
-        "message": "モバイル"
-    },
-    "int_config_mobile_p": {
-        "message": "OpenLapis Connectアプリがまもなく登場。"
+        "message": "設定"
     },
     "overlay_users": {
         "message": "ユーザー"
@@ -290,15 +254,6 @@
     },
     "btn_unblock_category": {
         "message": "カテゴリを表示"
-    },
-    "platform_web": {
-        "message": "Web (kick.com)"
-    },
-    "platform_webos": {
-        "message": "webOS (webos.kick.com)"
-    },
-    "platform_tizen": {
-        "message": "Tizen (tizen.kick.com)"
     },
     "options_screenshot": {
         "message": "スクリーンショット"
@@ -377,5 +332,104 @@
     },
     "btn_reset_defaults": {
         "message": "デフォルトに戻す"
+    },
+    "int_soon": {
+        "message": "近日公開"
+    },
+    "int_btn_mobile": {
+        "message": "送信（モバイル）"
+    },
+    "int_status_connected": {
+        "message": "Meshranium Connect に接続しました。"
+    },
+    "int_status_no_permission": {
+        "message": "ネイティブメッセージングの権限が許可されていません。"
+    },
+    "int_status_host_missing": {
+        "message": "ネイティブホストがインストールされていないか、許可されていません。"
+    },
+    "int_status_mobile": {
+        "message": "モバイル転送の準備ができました。"
+    },
+    "int_config_desktop": {
+        "message": "デスクトップ"
+    },
+    "int_config_desktop_li1": {
+        "message": "このコンピューターに Meshranium Connect をインストール"
+    },
+    "int_config_desktop_li2": {
+        "message": "起動してシステムトレイに常駐させる"
+    },
+    "int_config_desktop_li3": {
+        "message": "この拡張機能は自動的に接続します"
+    },
+    "int_config_mobile": {
+        "message": "モバイル"
+    },
+    "int_config_mobile_p": {
+        "message": "スマートフォンに Meshranium Mobile をインストール"
+    },
+    "int_config_mobile_li2": {
+        "message": "Meshranium Connect のコードで一度ペアリング"
+    },
+    "int_state_online": {
+        "message": "接続済み"
+    },
+    "int_state_offline": {
+        "message": "未接続"
+    },
+    "int_state_disabled": {
+        "message": "オフ"
+    },
+    "int_state_checking": {
+        "message": "確認中..."
+    },
+
+    "options_export_subs": {
+        "message": "サブスクリプションをエクスポート"
+    },
+
+    "options_import_subs": {
+        "message": "サブスクリプションをインポート"
+    },
+
+    "alert_sub_import_success": {
+        "message": "サブスクリプションをインポートしました。"
+    },
+
+    "alert_sub_import_invalid": {
+        "message": "無効なサブスクリプションファイルです。"
+    },
+
+    "options_sort_default": {
+        "message": "デフォルト"
+    },
+
+    "options_sort_az": {
+        "message": "A-Z"
+    },
+
+    "options_sort_za": {
+        "message": "Z-A"
+    },
+
+    "options_add_tag": {
+        "message": "タグを追加"
+    },
+
+    "options_search": {
+        "message": "検索..."
+    },
+
+    "sub_type_channels": {
+        "message": "チャンネル"
+    },
+
+    "sub_type_categories": {
+        "message": "カテゴリ"
+    },
+
+    "sub_type_tags": {
+        "message": "タグ"
     }
 }

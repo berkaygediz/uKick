@@ -22,9 +22,6 @@
     "popup_filtering": {
         "message": "Filtrowanie"
     },
-    "popup_status": {
-        "message": "Status"
-    },
     "popup_channels": {
         "message": "Kanały"
     },
@@ -151,12 +148,6 @@
     "options_sub_updating": {
         "message": "Synchronizowanie..."
     },
-    "options_sub_updated": {
-        "message": "Gotowe!"
-    },
-    "options_sub_update_error": {
-        "message": "Błąd!"
-    },
     "alert_duplicate_url": {
         "message": "Ten adres URL już istnieje."
     },
@@ -211,23 +202,11 @@
     "btn_remove": {
         "message": "Usuń"
     },
-    "options_add_all": {
-        "message": "Dodaj wszystkie"
-    },
-    "suggestion_missing_items": {
-        "message": " brakujących elementów na wstępnie załadowanej liście."
-    },
-    "suggestion_items_count": {
-        "message": " elementów."
-    },
-    "error_loading_suggestions": {
-        "message": "Błąd podczas ładowania sugestii:"
-    },
     "options_integrations": {
         "message": "Integracje"
     },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
+    "int_meshranium_exp": {
+        "message": "Meshranium"
     },
     "int_action_documentize": {
         "message": "Dokumentuj"
@@ -251,22 +230,7 @@
         "message": "Wyślij"
     },
     "int_config_title": {
-        "message": "Konfiguruj"
-    },
-    "int_config_desktop": {
-        "message": "Pulpit"
-    },
-    "int_config_desktop_li1": {
-        "message": "Zainstalowano najnowsze wersje aplikacji"
-    },
-    "int_config_desktop_li2": {
-        "message": "Zarejestrowano natywnego hosta wiadomości"
-    },
-    "int_config_mobile": {
-        "message": "Mobilne"
-    },
-    "int_config_mobile_p": {
-        "message": "Aplikacja OpenLapis Connect wkrótce."
+        "message": "Konfiguracja"
     },
     "overlay_users": {
         "message": "Użytkownicy"
@@ -290,15 +254,6 @@
     },
     "btn_unblock_category": {
         "message": "Pokaż kategorię"
-    },
-    "platform_web": {
-        "message": "Web (kick.com)"
-    },
-    "platform_webos": {
-        "message": "webOS (webos.kick.com)"
-    },
-    "platform_tizen": {
-        "message": "Tizen (tizen.kick.com)"
     },
     "options_screenshot": {
         "message": "Zrzut ekranu"
@@ -377,5 +332,104 @@
     },
     "btn_reset_defaults": {
         "message": "Przywróć domyślne"
+    },
+    "int_soon": {
+        "message": "Wkrótce"
+    },
+    "int_btn_mobile": {
+        "message": "Wyślij (Telefon)"
+    },
+    "int_status_connected": {
+        "message": "Meshranium Connect jest połączony."
+    },
+    "int_status_no_permission": {
+        "message": "Nie udzielono uprawnienia Native Messaging."
+    },
+    "int_status_host_missing": {
+        "message": "Host natywny nie jest zainstalowany lub autoryzowany."
+    },
+    "int_status_mobile": {
+        "message": "Transfer mobilny gotowy."
+    },
+    "int_config_desktop": {
+        "message": "Komputer"
+    },
+    "int_config_desktop_li1": {
+        "message": "Zainstaluj Meshranium Connect na tym komputerze"
+    },
+    "int_config_desktop_li2": {
+        "message": "Uruchom go i pozostaw w zasobniku systemowym"
+    },
+    "int_config_desktop_li3": {
+        "message": "To rozszerzenie połączy się z nim automatycznie"
+    },
+    "int_config_mobile": {
+        "message": "Telefon"
+    },
+    "int_config_mobile_p": {
+        "message": "Zainstaluj Meshranium Mobile na telefonie"
+    },
+    "int_config_mobile_li2": {
+        "message": "Sparuj raz kodem z Meshranium Connect"
+    },
+    "int_state_online": {
+        "message": "Połączono"
+    },
+    "int_state_offline": {
+        "message": "Brak połączenia"
+    },
+    "int_state_disabled": {
+        "message": "Wyłączono"
+    },
+    "int_state_checking": {
+        "message": "Sprawdzanie..."
+    },
+
+    "options_export_subs": {
+        "message": "Eksportuj subskrypcje"
+    },
+
+    "options_import_subs": {
+        "message": "Importuj subskrypcje"
+    },
+
+    "alert_sub_import_success": {
+        "message": "Subskrypcje zaimportowane."
+    },
+
+    "alert_sub_import_invalid": {
+        "message": "Nieprawidłowy plik subskrypcji."
+    },
+
+    "options_sort_default": {
+        "message": "Domyślny"
+    },
+
+    "options_sort_az": {
+        "message": "A-Z"
+    },
+
+    "options_sort_za": {
+        "message": "Z-A"
+    },
+
+    "options_add_tag": {
+        "message": "Dodaj tag"
+    },
+
+    "options_search": {
+        "message": "Szukaj..."
+    },
+
+    "sub_type_channels": {
+        "message": "Kanały"
+    },
+
+    "sub_type_categories": {
+        "message": "Kategorie"
+    },
+
+    "sub_type_tags": {
+        "message": "Tagi"
     }
 }

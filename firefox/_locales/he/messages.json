@@ -22,9 +22,6 @@
     "popup_filtering": {
         "message": "סינון"
     },
-    "popup_status": {
-        "message": "סטטוס"
-    },
     "popup_channels": {
         "message": "ערוצים"
     },
@@ -151,12 +148,6 @@
     "options_sub_updating": {
         "message": "מסנכרן..."
     },
-    "options_sub_updated": {
-        "message": "בוצע!"
-    },
-    "options_sub_update_error": {
-        "message": "שגיאה!"
-    },
     "alert_duplicate_url": {
         "message": "כתובת URL זו כבר קיימת."
     },
@@ -211,23 +202,11 @@
     "btn_remove": {
         "message": "הסר"
     },
-    "options_add_all": {
-        "message": "הוסף הכל"
-    },
-    "suggestion_missing_items": {
-        "message": " פריטים חסרים ברשימה שנטענה מראש."
-    },
-    "suggestion_items_count": {
-        "message": " פריטים."
-    },
-    "error_loading_suggestions": {
-        "message": "שגיאה בטעינת הצעות:"
-    },
     "options_integrations": {
         "message": "אינטגרציות"
     },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
+    "int_meshranium_exp": {
+        "message": "Meshranium"
     },
     "int_action_documentize": {
         "message": "תעד"
@@ -251,22 +230,7 @@
         "message": "שלח"
     },
     "int_config_title": {
-        "message": "הגדר"
-    },
-    "int_config_desktop": {
-        "message": "שולחן עבודה"
-    },
-    "int_config_desktop_li1": {
-        "message": "אפליקציות הגרסה האחרונה מותקנות"
-    },
-    "int_config_desktop_li2": {
-        "message": "מארח העברת הודעות מקומי רשום"
-    },
-    "int_config_mobile": {
-        "message": "נייד"
-    },
-    "int_config_mobile_p": {
-        "message": "אפליקציית OpenLapis Connect מגיעה בקרוב."
+        "message": "הגדרות"
     },
     "overlay_users": {
         "message": "משתמשים"
@@ -290,15 +254,6 @@
     },
     "btn_unblock_category": {
         "message": "הצג קטגוריה"
-    },
-    "platform_web": {
-        "message": "Web (kick.com)"
-    },
-    "platform_webos": {
-        "message": "webOS (webos.kick.com)"
-    },
-    "platform_tizen": {
-        "message": "Tizen (tizen.kick.com)"
     },
     "options_screenshot": {
         "message": "צילום מסך"
@@ -377,5 +332,104 @@
     },
     "btn_reset_defaults": {
         "message": "אפס לברירת מחדל"
+    },
+    "int_soon": {
+        "message": "בקרוב"
+    },
+    "int_btn_mobile": {
+        "message": "שליחה (טלפון)"
+    },
+    "int_status_connected": {
+        "message": "Meshranium Connect מחובר."
+    },
+    "int_status_no_permission": {
+        "message": "הרשאת Native Messaging לא ניתנה."
+    },
+    "int_status_host_missing": {
+        "message": "ה-Native host אינו מותקן או מורשה."
+    },
+    "int_status_mobile": {
+        "message": "העברה לנייד מוכנה."
+    },
+    "int_config_desktop": {
+        "message": "מחשב"
+    },
+    "int_config_desktop_li1": {
+        "message": "התקן את Meshranium Connect במחשב זה"
+    },
+    "int_config_desktop_li2": {
+        "message": "הפעל והשאר בסרגל המערכת"
+    },
+    "int_config_desktop_li3": {
+        "message": "התוסף מתחבר אליו אוטומטית"
+    },
+    "int_config_mobile": {
+        "message": "טלפון"
+    },
+    "int_config_mobile_p": {
+        "message": "התקן את Meshranium Mobile בטלפון"
+    },
+    "int_config_mobile_li2": {
+        "message": "התאם פעם אחת עם קוד מ-Meshranium Connect"
+    },
+    "int_state_online": {
+        "message": "מחובר"
+    },
+    "int_state_offline": {
+        "message": "לא מחובר"
+    },
+    "int_state_disabled": {
+        "message": "כבוי"
+    },
+    "int_state_checking": {
+        "message": "בודק..."
+    },
+
+    "options_export_subs": {
+        "message": "ייצוא מינויים"
+    },
+
+    "options_import_subs": {
+        "message": "ייבוא מינויים"
+    },
+
+    "alert_sub_import_success": {
+        "message": "המינויים יובאו."
+    },
+
+    "alert_sub_import_invalid": {
+        "message": "קובץ מינויים לא חוקי."
+    },
+
+    "options_sort_default": {
+        "message": "ברירת מחדל"
+    },
+
+    "options_sort_az": {
+        "message": "A-Z"
+    },
+
+    "options_sort_za": {
+        "message": "Z-A"
+    },
+
+    "options_add_tag": {
+        "message": "הוסף תגית"
+    },
+
+    "options_search": {
+        "message": "חיפוש..."
+    },
+
+    "sub_type_channels": {
+        "message": "ערוצים"
+    },
+
+    "sub_type_categories": {
+        "message": "קטגוריות"
+    },
+
+    "sub_type_tags": {
+        "message": "תגיות"
     }
 }

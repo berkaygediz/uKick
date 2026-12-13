@@ -22,9 +22,6 @@
     "popup_filtering": {
         "message": "التصفية"
     },
-    "popup_status": {
-        "message": "الحالة"
-    },
     "popup_channels": {
         "message": "القنوات"
     },
@@ -151,12 +148,6 @@
     "options_sub_updating": {
         "message": "جارٍ المزامنة..."
     },
-    "options_sub_updated": {
-        "message": "تم!"
-    },
-    "options_sub_update_error": {
-        "message": "خطأ!"
-    },
     "alert_duplicate_url": {
         "message": "عنوان URL هذا موجود بالفعل."
     },
@@ -211,23 +202,11 @@
     "btn_remove": {
         "message": "إزالة"
     },
-    "options_add_all": {
-        "message": "إضافة الكل"
-    },
-    "suggestion_missing_items": {
-        "message": " عناصر مفقودة في القائمة المحملة مسبقًا."
-    },
-    "suggestion_items_count": {
-        "message": " عناصر."
-    },
-    "error_loading_suggestions": {
-        "message": "خطأ في تحميل الاقتراحات:"
-    },
     "options_integrations": {
         "message": "التكاملات"
     },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
+    "int_meshranium_exp": {
+        "message": "Meshranium"
     },
     "int_action_documentize": {
         "message": "توثيق"
@@ -251,22 +230,7 @@
         "message": "دفع"
     },
     "int_config_title": {
-        "message": "تكوين"
-    },
-    "int_config_desktop": {
-        "message": "سطح المكتب"
-    },
-    "int_config_desktop_li1": {
-        "message": "أحدث إصدار من التطبيقات مثبت"
-    },
-    "int_config_desktop_li2": {
-        "message": "مضيف المراسلة الأصلي مسجل"
-    },
-    "int_config_mobile": {
-        "message": "الهاتف المحمول"
-    },
-    "int_config_mobile_p": {
-        "message": "تطبيق OpenLapis Connect قريبًا."
+        "message": "إعداد"
     },
     "overlay_users": {
         "message": "المستخدمون"
@@ -290,15 +254,6 @@
     },
     "btn_unblock_category": {
         "message": "إظهار الفئة"
-    },
-    "platform_web": {
-        "message": "Web (kick.com)"
-    },
-    "platform_webos": {
-        "message": "webOS (webos.kick.com)"
-    },
-    "platform_tizen": {
-        "message": "Tizen (tizen.kick.com)"
     },
     "options_screenshot": {
         "message": "لقطة شاشة"
@@ -377,5 +332,104 @@
     },
     "btn_reset_defaults": {
         "message": "إعادة التعيين إلى الافتراضي"
+    },
+    "int_soon": {
+        "message": "قريباً"
+    },
+    "int_btn_mobile": {
+        "message": "إرسال (الهاتف)"
+    },
+    "int_status_connected": {
+        "message": "تم اتصال Meshranium Connect."
+    },
+    "int_status_no_permission": {
+        "message": "لم يتم منح إذن Native Messaging."
+    },
+    "int_status_host_missing": {
+        "message": "المضيف الأصلي غير مثبت أو غير مصرح به."
+    },
+    "int_status_mobile": {
+        "message": "النقل عبر الهاتف جاهز."
+    },
+    "int_config_desktop": {
+        "message": "الكمبيوتر"
+    },
+    "int_config_desktop_li1": {
+        "message": "ثبّت Meshranium Connect على هذا الكمبيوتر"
+    },
+    "int_config_desktop_li2": {
+        "message": "شغّله وأبقه في شريط النظام"
+    },
+    "int_config_desktop_li3": {
+        "message": "يتصل هذا الامتداد به تلقائيًا"
+    },
+    "int_config_mobile": {
+        "message": "الهاتف"
+    },
+    "int_config_mobile_p": {
+        "message": "ثبّت Meshranium Mobile على هاتفك"
+    },
+    "int_config_mobile_li2": {
+        "message": "اقرنه مرة واحدة برمز من Meshranium Connect"
+    },
+    "int_state_online": {
+        "message": "متصل"
+    },
+    "int_state_offline": {
+        "message": "غير متصل"
+    },
+    "int_state_disabled": {
+        "message": "متوقف"
+    },
+    "int_state_checking": {
+        "message": "جارٍ التحقق..."
+    },
+
+    "options_export_subs": {
+        "message": "تصدير الاشتراكات"
+    },
+
+    "options_import_subs": {
+        "message": "استيراد الاشتراكات"
+    },
+
+    "alert_sub_import_success": {
+        "message": "تم استيراد الاشتراكات."
+    },
+
+    "alert_sub_import_invalid": {
+        "message": "ملف الاشتراكات غير صالح."
+    },
+
+    "options_sort_default": {
+        "message": "الافتراضي"
+    },
+
+    "options_sort_az": {
+        "message": "A-Z"
+    },
+
+    "options_sort_za": {
+        "message": "Z-A"
+    },
+
+    "options_add_tag": {
+        "message": "إضافة وسم"
+    },
+
+    "options_search": {
+        "message": "بحث..."
+    },
+
+    "sub_type_channels": {
+        "message": "القنوات"
+    },
+
+    "sub_type_categories": {
+        "message": "الفئات"
+    },
+
+    "sub_type_tags": {
+        "message": "الوسوم"
     }
 }

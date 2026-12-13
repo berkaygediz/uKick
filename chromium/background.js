@@ -1,9 +1,26 @@
-// uKick - background (service worker)
+// uKick - background (service worker, module)
+
+import {
+  startMeshraniumKeepalive,
+  stopMeshraniumKeepalive,
+} from "./modules/integrations/meshraniumStatus.js";
 
 const SYNC_ALARM_NAME = "syncRemoteLists";
 const DEFAULT_SYNC_INTERVAL = 1440;
 
 const alarmsAvailable = !!(chrome.alarms && chrome.alarms.onAlarm);
+
+startMeshraniumKeepalive();
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.enableIntegrationsToggle) {
+    if (changes.enableIntegrationsToggle.newValue === true) {
+      startMeshraniumKeepalive();
+    } else {
+      stopMeshraniumKeepalive();
+    }
+  }
+});
 
 chrome.runtime.onInstalled.addListener(() => {
   initializeSync();
@@ -118,7 +135,7 @@ async function syncSingleList(url) {
 
     if (!Array.isArray(data)) {
       console.error(
-        `[uKick] ${url} -> beklenen: JSON dizisi, gelen: ${typeof data}`,
+        `[uKick] ${url} -> expected a JSON array, got ${typeof data}`,
       );
       return false;
     }
@@ -128,7 +145,7 @@ async function syncSingleList(url) {
     );
     if (clean.length !== data.length) {
       console.warn(
-        `[uKick] ${url} -> ${data.length - clean.length} geçersiz öğe atlandı`,
+        `[uKick] ${url} -> skipped ${data.length - clean.length} invalid items`,
       );
     }
 
@@ -140,7 +157,7 @@ async function syncSingleList(url) {
 
     return true;
   } catch (error) {
-    console.error(`[uKick] fetch hatası (${url}):`, error?.message || error);
+    console.error(`[uKick] fetch failed (${url}):`, error?.message || error);
     return false;
   }
 }

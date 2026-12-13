@@ -22,9 +22,6 @@
     "popup_filtering": {
         "message": "过滤"
     },
-    "popup_status": {
-        "message": "状态"
-    },
     "popup_channels": {
         "message": "频道"
     },
@@ -151,12 +148,6 @@
     "options_sub_updating": {
         "message": "同步中..."
     },
-    "options_sub_updated": {
-        "message": "完成！"
-    },
-    "options_sub_update_error": {
-        "message": "错误！"
-    },
     "alert_duplicate_url": {
         "message": "此 URL 已存在。"
     },
@@ -211,23 +202,11 @@
     "btn_remove": {
         "message": "移除"
     },
-    "options_add_all": {
-        "message": "全部添加"
-    },
-    "suggestion_missing_items": {
-        "message": " 个项目未在预加载列表中。"
-    },
-    "suggestion_items_count": {
-        "message": " 个项目。"
-    },
-    "error_loading_suggestions": {
-        "message": "加载建议时出错："
-    },
     "options_integrations": {
         "message": "集成"
     },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
+    "int_meshranium_exp": {
+        "message": "Meshranium"
     },
     "int_action_documentize": {
         "message": "文档化"
@@ -253,21 +232,6 @@
     "int_config_title": {
         "message": "配置"
     },
-    "int_config_desktop": {
-        "message": "桌面端"
-    },
-    "int_config_desktop_li1": {
-        "message": "已安装最新版本的应用"
-    },
-    "int_config_desktop_li2": {
-        "message": "已注册原生消息主机"
-    },
-    "int_config_mobile": {
-        "message": "移动端"
-    },
-    "int_config_mobile_p": {
-        "message": "OpenLapis Connect 应用即将推出。"
-    },
     "overlay_users": {
         "message": "用户"
     },
@@ -290,15 +254,6 @@
     },
     "btn_unblock_category": {
         "message": "显示分类"
-    },
-    "platform_web": {
-        "message": "Web (kick.com)"
-    },
-    "platform_webos": {
-        "message": "webOS (webos.kick.com)"
-    },
-    "platform_tizen": {
-        "message": "Tizen (tizen.kick.com)"
     },
     "options_screenshot": {
         "message": "屏幕截图"
@@ -377,5 +332,104 @@
     },
     "btn_reset_defaults": {
         "message": "恢复默认设置"
+    },
+    "int_soon": {
+        "message": "即将推出"
+    },
+    "int_btn_mobile": {
+        "message": "发送（移动端）"
+    },
+    "int_status_connected": {
+        "message": "已连接 Meshranium Connect。"
+    },
+    "int_status_no_permission": {
+        "message": "未授予本机消息传递权限。"
+    },
+    "int_status_host_missing": {
+        "message": "本机宿主未安装或未授权。"
+    },
+    "int_status_mobile": {
+        "message": "移动端传输已就绪。"
+    },
+    "int_config_desktop": {
+        "message": "桌面端"
+    },
+    "int_config_desktop_li1": {
+        "message": "在此电脑上安装 Meshranium Connect"
+    },
+    "int_config_desktop_li2": {
+        "message": "启动并保持在系统托盘"
+    },
+    "int_config_desktop_li3": {
+        "message": "此扩展会自动连接"
+    },
+    "int_config_mobile": {
+        "message": "移动端"
+    },
+    "int_config_mobile_p": {
+        "message": "在手机上安装 Meshranium Mobile"
+    },
+    "int_config_mobile_li2": {
+        "message": "使用 Meshranium Connect 的代码配对一次"
+    },
+    "int_state_online": {
+        "message": "已连接"
+    },
+    "int_state_offline": {
+        "message": "未连接"
+    },
+    "int_state_disabled": {
+        "message": "已关闭"
+    },
+    "int_state_checking": {
+        "message": "正在检查..."
+    },
+
+    "options_export_subs": {
+        "message": "导出订阅"
+    },
+
+    "options_import_subs": {
+        "message": "导入订阅"
+    },
+
+    "alert_sub_import_success": {
+        "message": "订阅已导入。"
+    },
+
+    "alert_sub_import_invalid": {
+        "message": "订阅文件无效。"
+    },
+
+    "options_sort_default": {
+        "message": "默认"
+    },
+
+    "options_sort_az": {
+        "message": "A-Z"
+    },
+
+    "options_sort_za": {
+        "message": "Z-A"
+    },
+
+    "options_add_tag": {
+        "message": "添加标签"
+    },
+
+    "options_search": {
+        "message": "搜索..."
+    },
+
+    "sub_type_channels": {
+        "message": "频道"
+    },
+
+    "sub_type_categories": {
+        "message": "分类"
+    },
+
+    "sub_type_tags": {
+        "message": "标签"
     }
 }

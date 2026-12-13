@@ -1,7 +1,7 @@
 // uKick - chatlayout
 
-import { ICON_USER, isOverlayVisible, toggleOverlay } from "./activeusers.js";
 import { findUsernameEl } from "../core/utils.js";
+import { ICON_USER, isOverlayVisible, toggleOverlay } from "./activeusers.js";
 
 let swapChatDirection = false;
 
@@ -71,7 +71,11 @@ function addChannelToggles() {
   const usernameEl = findUsernameEl();
   if (!usernameEl) return;
   const anchor = usernameEl.closest("button") || usernameEl.parentElement;
-  const parent = anchor.parentElement;
+  const container = anchor.parentElement;
+  const parent =
+    container && getComputedStyle(container).flexDirection === "column"
+      ? anchor
+      : container;
 
   let wrapper = document.getElementById("ukick-channel-toggles");
   if (wrapper && wrapper.parentElement !== parent) {
@@ -135,12 +139,17 @@ function addChannelToggles() {
     parent.appendChild(wrapper);
   }
 
-  const prev = document.getElementById("channelPageBlockBtn") || anchor;
-  if (
-    wrapper.previousElementSibling !== prev &&
-    prev.parentNode === parent
-  )
-    parent.insertBefore(wrapper, prev.nextSibling);
+  const blockBtn = document.getElementById("channelPageBlockBtn");
+  let prev = null;
+  if (blockBtn && blockBtn.parentElement === parent) prev = blockBtn;
+  else if (parent !== anchor) prev = anchor;
+
+  if (prev) {
+    if (wrapper.previousElementSibling !== prev && prev.parentNode === parent)
+      parent.insertBefore(wrapper, prev.nextSibling);
+  } else if (wrapper.parentElement !== parent) {
+    parent.appendChild(wrapper);
+  }
 
   setToggleActive(document.getElementById("ukick-swap-btn"), swapChatDirection);
   setToggleActive(

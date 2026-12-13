@@ -22,9 +22,6 @@
     "popup_filtering": {
         "message": "Filtrování"
     },
-    "popup_status": {
-        "message": "Stav"
-    },
     "popup_channels": {
         "message": "Kanály"
     },
@@ -151,12 +148,6 @@
     "options_sub_updating": {
         "message": "Synchronizace..."
     },
-    "options_sub_updated": {
-        "message": "Hotovo!"
-    },
-    "options_sub_update_error": {
-        "message": "Chyba!"
-    },
     "alert_duplicate_url": {
         "message": "Tato URL již existuje."
     },
@@ -211,23 +202,11 @@
     "btn_remove": {
         "message": "Odebrat"
     },
-    "options_add_all": {
-        "message": "Přidat vše"
-    },
-    "suggestion_missing_items": {
-        "message": " chybějící položky v přednačteném seznamu."
-    },
-    "suggestion_items_count": {
-        "message": " položek."
-    },
-    "error_loading_suggestions": {
-        "message": "Chyba při načítání návrhů:"
-    },
     "options_integrations": {
         "message": "Integrace"
     },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
+    "int_meshranium_exp": {
+        "message": "Meshranium"
     },
     "int_action_documentize": {
         "message": "Dokumentovat"
@@ -251,22 +230,7 @@
         "message": "Odeslat"
     },
     "int_config_title": {
-        "message": "Konfigurovat"
-    },
-    "int_config_desktop": {
-        "message": "Desktop"
-    },
-    "int_config_desktop_li1": {
-        "message": "Nainstalovány nejnovější verze aplikací"
-    },
-    "int_config_desktop_li2": {
-        "message": "Nativní hostitel zasílání zpráv registrován"
-    },
-    "int_config_mobile": {
-        "message": "Mobil"
-    },
-    "int_config_mobile_p": {
-        "message": "Aplikace OpenLapis Connect bude brzy k dispozici."
+        "message": "Nastavení"
     },
     "overlay_users": {
         "message": "Uživatelé"
@@ -290,15 +254,6 @@
     },
     "btn_unblock_category": {
         "message": "Zobrazit kategorii"
-    },
-    "platform_web": {
-        "message": "Web (kick.com)"
-    },
-    "platform_webos": {
-        "message": "webOS (webos.kick.com)"
-    },
-    "platform_tizen": {
-        "message": "Tizen (tizen.kick.com)"
     },
     "options_screenshot": {
         "message": "Snímek obrazovky"
@@ -377,5 +332,104 @@
     },
     "btn_reset_defaults": {
         "message": "Obnovit výchozí"
+    },
+    "int_soon": {
+        "message": "Brzy"
+    },
+    "int_btn_mobile": {
+        "message": "Odeslat (Telefon)"
+    },
+    "int_status_connected": {
+        "message": "Meshranium Connect je připojen."
+    },
+    "int_status_no_permission": {
+        "message": "Oprávnění Native Messaging nebylo uděleno."
+    },
+    "int_status_host_missing": {
+        "message": "Nativní hostitel není nainstalován nebo autorizován."
+    },
+    "int_status_mobile": {
+        "message": "Mobilní přenos je připraven."
+    },
+    "int_config_desktop": {
+        "message": "Počítač"
+    },
+    "int_config_desktop_li1": {
+        "message": "Nainstalujte Meshranium Connect na tento počítač"
+    },
+    "int_config_desktop_li2": {
+        "message": "Spusťte ho a nechte běžet v oznamovací oblasti"
+    },
+    "int_config_desktop_li3": {
+        "message": "Toto rozšíření se k němu připojí automaticky"
+    },
+    "int_config_mobile": {
+        "message": "Telefon"
+    },
+    "int_config_mobile_p": {
+        "message": "Nainstalujte Meshranium Mobile do telefonu"
+    },
+    "int_config_mobile_li2": {
+        "message": "Jednou spárujte kódem z Meshranium Connect"
+    },
+    "int_state_online": {
+        "message": "Připojeno"
+    },
+    "int_state_offline": {
+        "message": "Nepřipojeno"
+    },
+    "int_state_disabled": {
+        "message": "Vypnuto"
+    },
+    "int_state_checking": {
+        "message": "Kontrola..."
+    },
+
+    "options_export_subs": {
+        "message": "Exportovat odběry"
+    },
+
+    "options_import_subs": {
+        "message": "Importovat odběry"
+    },
+
+    "alert_sub_import_success": {
+        "message": "Odběry importovány."
+    },
+
+    "alert_sub_import_invalid": {
+        "message": "Neplatný soubor odběrů."
+    },
+
+    "options_sort_default": {
+        "message": "Výchozí"
+    },
+
+    "options_sort_az": {
+        "message": "A-Z"
+    },
+
+    "options_sort_za": {
+        "message": "Z-A"
+    },
+
+    "options_add_tag": {
+        "message": "Přidat štítek"
+    },
+
+    "options_search": {
+        "message": "Hledat..."
+    },
+
+    "sub_type_channels": {
+        "message": "Kanály"
+    },
+
+    "sub_type_categories": {
+        "message": "Kategorie"
+    },
+
+    "sub_type_tags": {
+        "message": "Štítky"
     }
 }

@@ -22,9 +22,6 @@
     "popup_filtering": {
         "message": "필터링"
     },
-    "popup_status": {
-        "message": "상태"
-    },
     "popup_channels": {
         "message": "채널"
     },
@@ -151,12 +148,6 @@
     "options_sub_updating": {
         "message": "동기화 중..."
     },
-    "options_sub_updated": {
-        "message": "완료!"
-    },
-    "options_sub_update_error": {
-        "message": "오류!"
-    },
     "alert_duplicate_url": {
         "message": "이 URL은 이미 존재합니다."
     },
@@ -211,23 +202,11 @@
     "btn_remove": {
         "message": "제거"
     },
-    "options_add_all": {
-        "message": "모두 추가"
-    },
-    "suggestion_missing_items": {
-        "message": "개의 사전 로드된 목록에 누락된 항목이 있습니다."
-    },
-    "suggestion_items_count": {
-        "message": "개의 항목."
-    },
-    "error_loading_suggestions": {
-        "message": "제안을 로드하는 중 오류 발생:"
-    },
     "options_integrations": {
         "message": "통합"
     },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
+    "int_meshranium_exp": {
+        "message": "Meshranium"
     },
     "int_action_documentize": {
         "message": "문서화"
@@ -251,22 +230,7 @@
         "message": "푸시"
     },
     "int_config_title": {
-        "message": "구성"
-    },
-    "int_config_desktop": {
-        "message": "데스크톱"
-    },
-    "int_config_desktop_li1": {
-        "message": "최신 버전 앱 설치됨"
-    },
-    "int_config_desktop_li2": {
-        "message": "네이티브 메시징 호스트 등록됨"
-    },
-    "int_config_mobile": {
-        "message": "모바일"
-    },
-    "int_config_mobile_p": {
-        "message": "OpenLapis Connect 앱이 곧 출시됩니다."
+        "message": "설정"
     },
     "overlay_users": {
         "message": "사용자"
@@ -290,15 +254,6 @@
     },
     "btn_unblock_category": {
         "message": "카테고리 표시"
-    },
-    "platform_web": {
-        "message": "Web (kick.com)"
-    },
-    "platform_webos": {
-        "message": "webOS (webos.kick.com)"
-    },
-    "platform_tizen": {
-        "message": "Tizen (tizen.kick.com)"
     },
     "options_screenshot": {
         "message": "스크린샷"
@@ -377,5 +332,104 @@
     },
     "btn_reset_defaults": {
         "message": "기본값으로 재설정"
+    },
+    "int_soon": {
+        "message": "곧 출시"
+    },
+    "int_btn_mobile": {
+        "message": "보내기 (모바일)"
+    },
+    "int_status_connected": {
+        "message": "Meshranium Connect에 연결되었습니다."
+    },
+    "int_status_no_permission": {
+        "message": "네이티브 메시징 권한이 허용되지 않았습니다."
+    },
+    "int_status_host_missing": {
+        "message": "네이티브 호스트가 설치되지 않았거나 승인되지 않았습니다."
+    },
+    "int_status_mobile": {
+        "message": "모바일 전송 준비 완료."
+    },
+    "int_config_desktop": {
+        "message": "데스크톱"
+    },
+    "int_config_desktop_li1": {
+        "message": "이 컴퓨터에 Meshranium Connect 설치"
+    },
+    "int_config_desktop_li2": {
+        "message": "실행하고 시스템 트레이에 유지"
+    },
+    "int_config_desktop_li3": {
+        "message": "이 확장 프로그램이 자동으로 연결됩니다"
+    },
+    "int_config_mobile": {
+        "message": "모바일"
+    },
+    "int_config_mobile_p": {
+        "message": "휴대폰에 Meshranium Mobile 설치"
+    },
+    "int_config_mobile_li2": {
+        "message": "Meshranium Connect의 코드로 한 번 페어링"
+    },
+    "int_state_online": {
+        "message": "연결됨"
+    },
+    "int_state_offline": {
+        "message": "연결 안 됨"
+    },
+    "int_state_disabled": {
+        "message": "꺼짐"
+    },
+    "int_state_checking": {
+        "message": "확인 중..."
+    },
+
+    "options_export_subs": {
+        "message": "구독 내보내기"
+    },
+
+    "options_import_subs": {
+        "message": "구독 가져오기"
+    },
+
+    "alert_sub_import_success": {
+        "message": "구독을 가져왔습니다."
+    },
+
+    "alert_sub_import_invalid": {
+        "message": "잘못된 구독 파일입니다."
+    },
+
+    "options_sort_default": {
+        "message": "기본값"
+    },
+
+    "options_sort_az": {
+        "message": "A-Z"
+    },
+
+    "options_sort_za": {
+        "message": "Z-A"
+    },
+
+    "options_add_tag": {
+        "message": "태그 추가"
+    },
+
+    "options_search": {
+        "message": "검색..."
+    },
+
+    "sub_type_channels": {
+        "message": "채널"
+    },
+
+    "sub_type_categories": {
+        "message": "카테고리"
+    },
+
+    "sub_type_tags": {
+        "message": "태그"
     }
 }

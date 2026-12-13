@@ -22,9 +22,6 @@
     "popup_filtering": {
         "message": "Фильтрация"
     },
-    "popup_status": {
-        "message": "Статус"
-    },
     "popup_channels": {
         "message": "Каналы"
     },
@@ -151,12 +148,6 @@
     "options_sub_updating": {
         "message": "Синхронизация..."
     },
-    "options_sub_updated": {
-        "message": "Готово!"
-    },
-    "options_sub_update_error": {
-        "message": "Ошибка!"
-    },
     "alert_duplicate_url": {
         "message": "Этот URL уже существует."
     },
@@ -211,23 +202,11 @@
     "btn_remove": {
         "message": "Удалить"
     },
-    "options_add_all": {
-        "message": "Добавить всё"
-    },
-    "suggestion_missing_items": {
-        "message": " недостающих элементов в предзагруженном списке."
-    },
-    "suggestion_items_count": {
-        "message": " элементов."
-    },
-    "error_loading_suggestions": {
-        "message": "Ошибка загрузки предложений:"
-    },
     "options_integrations": {
         "message": "Интеграции"
     },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
+    "int_meshranium_exp": {
+        "message": "Meshranium"
     },
     "int_action_documentize": {
         "message": "Документировать"
@@ -251,22 +230,7 @@
         "message": "Отправить"
     },
     "int_config_title": {
-        "message": "Настроить"
-    },
-    "int_config_desktop": {
-        "message": "Компьютер"
-    },
-    "int_config_desktop_li1": {
-        "message": "Установлены последние версии приложений"
-    },
-    "int_config_desktop_li2": {
-        "message": "Зарегистрирован нативный хост обмена сообщениями"
-    },
-    "int_config_mobile": {
-        "message": "Мобильные устройства"
-    },
-    "int_config_mobile_p": {
-        "message": "Приложение OpenLapis Connect скоро появится."
+        "message": "Настройка"
     },
     "overlay_users": {
         "message": "Пользователи"
@@ -290,15 +254,6 @@
     },
     "btn_unblock_category": {
         "message": "Показать категорию"
-    },
-    "platform_web": {
-        "message": "Web (kick.com)"
-    },
-    "platform_webos": {
-        "message": "webOS (webos.kick.com)"
-    },
-    "platform_tizen": {
-        "message": "Tizen (tizen.kick.com)"
     },
     "options_screenshot": {
         "message": "Скриншот"
@@ -377,5 +332,104 @@
     },
     "btn_reset_defaults": {
         "message": "Сбросить настройки"
+    },
+    "int_soon": {
+        "message": "Скоро"
+    },
+    "int_btn_mobile": {
+        "message": "Отправить (Телефон)"
+    },
+    "int_status_connected": {
+        "message": "Meshranium Connect подключен."
+    },
+    "int_status_no_permission": {
+        "message": "Разрешение Native Messaging не предоставлено."
+    },
+    "int_status_host_missing": {
+        "message": "Собственный хост не установлен или не авторизован."
+    },
+    "int_status_mobile": {
+        "message": "Мобильная передача готова."
+    },
+    "int_config_desktop": {
+        "message": "Компьютер"
+    },
+    "int_config_desktop_li1": {
+        "message": "Установите Meshranium Connect на этот компьютер"
+    },
+    "int_config_desktop_li2": {
+        "message": "Запустите его и оставьте в системном трее"
+    },
+    "int_config_desktop_li3": {
+        "message": "Расширение подключится к нему автоматически"
+    },
+    "int_config_mobile": {
+        "message": "Телефон"
+    },
+    "int_config_mobile_p": {
+        "message": "Установите Meshranium Mobile на телефон"
+    },
+    "int_config_mobile_li2": {
+        "message": "Один раз сопрягите с кодом из Meshranium Connect"
+    },
+    "int_state_online": {
+        "message": "Подключено"
+    },
+    "int_state_offline": {
+        "message": "Нет подключения"
+    },
+    "int_state_disabled": {
+        "message": "Выключено"
+    },
+    "int_state_checking": {
+        "message": "Проверка..."
+    },
+
+    "options_export_subs": {
+        "message": "Экспорт подписок"
+    },
+
+    "options_import_subs": {
+        "message": "Импорт подписок"
+    },
+
+    "alert_sub_import_success": {
+        "message": "Подписки импортированы."
+    },
+
+    "alert_sub_import_invalid": {
+        "message": "Недопустимый файл подписок."
+    },
+
+    "options_sort_default": {
+        "message": "По умолчанию"
+    },
+
+    "options_sort_az": {
+        "message": "A-Z"
+    },
+
+    "options_sort_za": {
+        "message": "Z-A"
+    },
+
+    "options_add_tag": {
+        "message": "Добавить тег"
+    },
+
+    "options_search": {
+        "message": "Поиск..."
+    },
+
+    "sub_type_channels": {
+        "message": "Каналы"
+    },
+
+    "sub_type_categories": {
+        "message": "Категории"
+    },
+
+    "sub_type_tags": {
+        "message": "Теги"
     }
 }

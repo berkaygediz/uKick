@@ -61,7 +61,11 @@ export async function addBlockButtonOnChannelPage() {
   const isBlocked = blocked.includes(normalizeData(username));
 
   const anchor = usernameEl.closest("button") || usernameEl.parentElement;
-  const parent = anchor.parentElement;
+  const container = anchor.parentElement;
+  const parent =
+    container && getComputedStyle(container).flexDirection === "column"
+      ? anchor
+      : container;
 
   let btn = document.getElementById("channelPageBlockBtn");
 
@@ -113,7 +117,12 @@ export async function addBlockButtonOnChannelPage() {
       }
     });
 
-    if (anchor.parentNode === parent) {
+    if (parent === anchor) {
+      const wrapper = document.getElementById("ukick-channel-toggles");
+      if (wrapper && wrapper.parentElement === parent)
+        parent.insertBefore(btn, wrapper);
+      else parent.appendChild(btn);
+    } else if (anchor.parentNode === parent) {
       parent.insertBefore(btn, anchor.nextSibling);
     } else {
       parent.appendChild(btn);

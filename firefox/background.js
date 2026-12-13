@@ -3,6 +3,27 @@
 const SYNC_ALARM_NAME = "syncRemoteLists";
 const DEFAULT_SYNC_INTERVAL = 1440;
 
+// Dynamic import for MV2.
+let meshraniumMod = null;
+(async () => {
+  try {
+    meshraniumMod = await import(
+      browser.runtime.getURL("modules/integrations/meshraniumStatus.js")
+    );
+    meshraniumMod.startMeshraniumKeepalive();
+  } catch (e) {}
+})();
+
+browser.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.enableIntegrationsToggle && meshraniumMod) {
+    if (changes.enableIntegrationsToggle.newValue === true) {
+      meshraniumMod.startMeshraniumKeepalive();
+    } else {
+      meshraniumMod.stopMeshraniumKeepalive();
+    }
+  }
+});
+
 browser.runtime.onInstalled.addListener(() => {
   initializeSync();
   syncStaleLists();
@@ -134,7 +155,7 @@ async function syncSingleList(url) {
 
     if (!Array.isArray(data)) {
       console.error(
-        `[uKick] ${url} -> beklenen: JSON dizisi, gelen: ${typeof data}`,
+        `[uKick] ${url} -> expected a JSON array, got ${typeof data}`,
       );
       return false;
     }
@@ -151,7 +172,7 @@ async function syncSingleList(url) {
 
     return true;
   } catch (error) {
-    console.error(`[uKick] fetch hatası (${url}):`, error?.message || error);
+    console.error(`[uKick] fetch failed (${url}):`, error?.message || error);
     return false;
   }
 }

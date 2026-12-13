@@ -1,11 +1,36 @@
 import { showCenterToast } from "./modules/core/utils.js";
 import {
-  getOpenLapisStatus,
-  sendToOpenLapis,
-} from "./modules/integrations/openlapisStatus.js";
+  getMeshraniumStatus,
+  sendToMeshranium,
+} from "./modules/integrations/meshraniumStatus.js";
 
 function normalize(str) {
   return str.trim().toLowerCase();
+}
+
+const listFilters = {
+  blockedChannels: { query: "", sort: "default" },
+  blockedCategories: { query: "", sort: "default" },
+  blockedTags: { query: "", sort: "default" },
+};
+
+function applyListFilter(storageKey, items) {
+  const state = listFilters[storageKey];
+  const q = state.query.trim().toLowerCase();
+  const out = q
+    ? items.filter((item) => String(item).toLowerCase().includes(q))
+    : [...items];
+  if (state.sort === "az" || state.sort === "za") {
+    const dir = state.sort === "za" ? -1 : 1;
+    out.sort(
+      (a, b) =>
+        String(a).localeCompare(String(b), undefined, {
+          numeric: true,
+          sensitivity: "base",
+        }) * dir,
+    );
+  }
+  return out;
 }
 
 function createListItem(name, onRemove) {
@@ -97,7 +122,7 @@ async function loadBlockedChannels() {
   channelList.innerHTML = "";
 
   const fragment = document.createDocumentFragment();
-  channels.forEach((name) => {
+  applyListFilter("blockedChannels", channels).forEach((name) => {
     const li = createListItem(name, async (toRemove) => {
       const filtered = channels.filter((c) => c !== toRemove);
       await chrome.storage.local.set({
@@ -122,7 +147,7 @@ async function loadBlockedCategories() {
   categoryList.innerHTML = "";
 
   const fragment = document.createDocumentFragment();
-  categories.forEach((name) => {
+  applyListFilter("blockedCategories", categories).forEach((name) => {
     const li = createListItem(name, async (toRemove) => {
       const filtered = categories.filter((c) => c !== toRemove);
       await chrome.storage.local.set({
@@ -150,7 +175,7 @@ async function loadBlockedTags() {
   tagList.innerHTML = "";
 
   const fragment = document.createDocumentFragment();
-  tags.forEach((name) => {
+  applyListFilter("blockedTags", tags).forEach((name) => {
     const li = createListItem(name, async (toRemove) => {
       const filtered = tags.filter((t) => t !== toRemove);
       await chrome.storage.local.set({
@@ -260,7 +285,8 @@ async function clearList(storageKey) {
 
 function toggleChannelsSection(show) {
   const display = show ? "block" : "none";
-  document.getElementById("channelsControls").style.display = display;
+  const controls = document.getElementById("channelsControls");
+  controls.style.display = show ? "grid" : "none";
   document.getElementById("channelList").style.display = display;
   document.getElementById("channelInput").style.display = display;
   document.getElementById("addChannelBtn").style.display = display;
@@ -272,7 +298,8 @@ function toggleChannelsSection(show) {
 
 function toggleCategoriesSection(show) {
   const display = show ? "block" : "none";
-  document.getElementById("categoriesControls").style.display = display;
+  const controls = document.getElementById("categoriesControls");
+  controls.style.display = show ? "grid" : "none";
   document.getElementById("categoryList").style.display = display;
   document.getElementById("categoryInput").style.display = display;
   document.getElementById("addCategoryBtn").style.display = display;
@@ -288,7 +315,8 @@ function toggleCategoriesSection(show) {
 
 function toggleTagsSection(show) {
   const display = show ? "block" : "none";
-  document.getElementById("tagsControls").style.display = display;
+  const controls = document.getElementById("tagsControls");
+  controls.style.display = show ? "grid" : "none";
   document.getElementById("tagList").style.display = display;
   document.getElementById("tagInput").style.display = display;
   document.getElementById("addTagBtn").style.display = display;
@@ -308,18 +336,6 @@ function i18n(key, substitutions) {
   return key;
 }
 
-async function checkAndRequestPermission(permissionObj) {
-  if (await chrome.permissions.contains(permissionObj)) {
-    return true;
-  }
-  try {
-    return await chrome.permissions.request(permissionObj);
-  } catch (e) {
-    console.error("Permission request failed", e);
-    return false;
-  }
-}
-
 async function setupFeatureToggle(toggleId, contentId, permissionObj) {
   const toggle = document.getElementById(toggleId);
   const content = document.getElementById(contentId);
@@ -328,15 +344,7 @@ async function setupFeatureToggle(toggleId, contentId, permissionObj) {
   const hasPermission = await chrome.permissions.contains(permissionObj);
   const storedPref = (await chrome.storage.local.get(toggleId))[toggleId];
 
-  if (hasPermission && storedPref === undefined) {
-    await chrome.storage.local.set({ [toggleId]: true });
-  }
-
-  let isEnabled = storedPref && hasPermission;
-
-  if (!hasPermission && storedPref) {
-    isEnabled = false;
-  }
+  let isEnabled = storedPref === true && hasPermission;
 
   toggle.checked = isEnabled;
 
@@ -350,7 +358,12 @@ async function setupFeatureToggle(toggleId, contentId, permissionObj) {
 
   toggle.addEventListener("change", async () => {
     if (toggle.checked) {
-      const granted = await checkAndRequestPermission(permissionObj);
+      const granted = await chrome.permissions
+        .request(permissionObj)
+        .catch((e) => {
+          console.error("Permission request failed", e);
+          return false;
+        });
       if (granted) {
         await chrome.storage.local.set({ [toggleId]: true });
         if (content) content.classList.remove("section-content-disabled");
@@ -363,6 +376,7 @@ async function setupFeatureToggle(toggleId, contentId, permissionObj) {
       await chrome.storage.local.set({ [toggleId]: false });
       if (content) content.classList.add("section-content-disabled");
     }
+    if (toggleId === "enableIntegrationsToggle") refreshMeshraniumStatus();
   });
 }
 
@@ -464,6 +478,100 @@ function renderSubscriptions() {
   );
 }
 
+async function exportSubscriptions() {
+  const { remoteSubscriptions } = await chrome.storage.local.get(
+    "remoteSubscriptions",
+  );
+  const blob = new Blob([JSON.stringify(remoteSubscriptions || [], null, 2)], {
+    type: "application/json",
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ukick-subscriptions.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function importSubscriptions() {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".json,application/json";
+  input.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const imported = JSON.parse(await file.text());
+      if (!Array.isArray(imported)) throw new Error("Invalid format");
+      const valid = imported.filter(
+        (item) =>
+          item &&
+          typeof item.url === "string" &&
+          ["channels", "categories", "tags"].includes(item.type),
+      );
+      if (!valid.length) throw new Error("No valid subscriptions");
+
+      const { remoteSubscriptions } = await chrome.storage.local.get(
+        "remoteSubscriptions",
+      );
+      const merged = [...(remoteSubscriptions || [])];
+      const urls = new Set(merged.map((item) => item.url));
+      for (const item of valid) {
+        if (urls.has(item.url)) continue;
+        urls.add(item.url);
+        const data = Array.isArray(item.data)
+          ? item.data.filter((value) => typeof value === "string")
+          : [];
+        merged.push({
+          url: item.url,
+          type: item.type,
+          data,
+          count: data.length,
+          lastSync: Number(item.lastSync) || 0,
+        });
+      }
+      await chrome.storage.local.set({ remoteSubscriptions: merged });
+      renderSubscriptions();
+      alert(i18n("alert_sub_import_success"));
+    } catch (err) {
+      alert(i18n("alert_sub_import_invalid"));
+    }
+  };
+  input.click();
+}
+
+function bindListFilters() {
+  [
+    ["channelSearch", "channelSort", "blockedChannels", loadBlockedChannels],
+    [
+      "categorySearch",
+      "categorySort",
+      "blockedCategories",
+      loadBlockedCategories,
+    ],
+    ["tagSearch", "tagSort", "blockedTags", loadBlockedTags],
+  ].forEach((entry) => {
+    const searchId = entry[0];
+    const sortId = entry[1];
+    const storageKey = entry[2];
+    const reload = entry[3];
+    const search = document.getElementById(searchId);
+    if (search) {
+      search.addEventListener("input", () => {
+        listFilters[storageKey].query = search.value;
+        reload();
+      });
+    }
+    const sort = document.getElementById(sortId);
+    if (sort) {
+      sort.addEventListener("change", () => {
+        listFilters[storageKey].sort = sort.value;
+        reload();
+      });
+    }
+  });
+}
+
 function setupSubscriptionEvents() {
   const subUrlInput = document.getElementById("subUrlInput");
   const subTypeSelect = document.getElementById("subTypeSelect");
@@ -524,6 +632,14 @@ function setupSubscriptionEvents() {
     });
   });
 
+  const exportSubsBtn = document.getElementById("exportSubsBtn");
+  if (exportSubsBtn)
+    exportSubsBtn.addEventListener("click", exportSubscriptions);
+
+  const importSubsBtn = document.getElementById("importSubsBtn");
+  if (importSubsBtn)
+    importSubsBtn.addEventListener("click", importSubscriptions);
+
   updateAllBtn.addEventListener("click", async () => {
     updateAllBtn.disabled = true;
     updateAllBtn.textContent = i18n("options_sub_updating");
@@ -543,37 +659,122 @@ function setupIntegrations() {
       const isActive = header.classList.contains("active");
       header.classList.toggle("active", !isActive);
       content.style.display = isActive ? "none" : "block";
-      if (!isActive) refreshOpenLapisStatus();
+      if (!isActive) refreshMeshraniumStatus();
     });
   });
 
-  function buildPayload(appName, action) {
-    let source = {},
-      options = {};
-    if (appName === "SolidWriting") {
-      if (action === "documentize") source = { type: "text", content: "test" };
-      else source = { type: "details", content: { id: "1", title: "test" } };
-    } else if (appName === "SolidSheets") {
-      if (action === "import_table") source = { type: "csv", content: "a,b,c" };
-      else source = { type: "list", content: ["u1", "u2"] };
+  async function buildSourceFor(action) {
+    const data = await chrome.storage.local.get([
+      "blockedChannels",
+      "blockedCategories",
+      "blockedTags",
+    ]);
+    const parse = (v) => {
+      try {
+        const list = JSON.parse(v || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    };
+    const channels = parse(data.blockedChannels);
+    const categories = parse(data.blockedCategories);
+    const tags = parse(data.blockedTags);
+    if (action === "import_table") {
+      const rows = [
+        ...channels.map((c) => [
+          "Channel",
+          typeof c === "object"
+            ? c.name || c.id || JSON.stringify(c)
+            : String(c),
+        ]),
+        ...categories.map((c) => ["Category", String(c)]),
+        ...tags.map((t) => ["Tag", String(t)]),
+      ];
+      return {
+        type: "table",
+        title: "uKick Blocked Summary",
+        headers: ["Kind", "Value"],
+        rows,
+      };
     }
-    return { app: appName, action, source, options };
+    if (action === "export_blocked_items") {
+      return {
+        type: "blocked_items",
+        content: { channels, categories, tags },
+      };
+    }
+    const lines = [
+      ...channels.map(
+        (c) =>
+          `Channel: ${typeof c === "object" ? c.name || c.id || JSON.stringify(c) : String(c)}`,
+      ),
+      ...categories.map((c) => `Category: ${String(c)}`),
+      ...tags.map((t) => `Tag: ${String(t)}`),
+    ];
+    return {
+      type: "text",
+      title: "uKick Blocked Summary",
+      content: lines.length ? lines.join("\n") : "No blocked items.",
+    };
   }
 
-  document.querySelectorAll(".int-btn").forEach((btn) => {
+  function toBase64Url(bytes) {
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000)
+      binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(binary)
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
+  }
+
+  document.querySelectorAll(".int-actions-row .int-btn").forEach((btn) => {
     btn.addEventListener("click", async (e) => {
       e.stopPropagation();
       const item = btn.closest(".int-item");
       const appName = btn.getAttribute("data-app");
-      const action = item.querySelector(".int-action-select")?.value || "test";
-      const payload = buildPayload(appName, action);
+      const action = item.querySelector(".int-action-select")?.value;
+      if (!action) return;
 
+      if (btn.classList.contains("int-btn-mobile")) {
+        btn.style.background = "#555";
+        setTimeout(() => {
+          btn.style.background = "";
+        }, 1500);
+        const source = await buildSourceFor(action);
+        const message = {
+          v: 1,
+          id: Math.random().toString(36).slice(2, 14),
+          origin: "mobile",
+          app: appName.toLowerCase(),
+          action,
+          payload: { source },
+        };
+        const d = toBase64Url(
+          new TextEncoder().encode(JSON.stringify(message)),
+        );
+        console.info("[uKick] Meshranium mobile", appName, action);
+        window.location.href = `meshranium://${appName.toLowerCase()}/${action}?d=${d}`;
+        return;
+      }
+
+      const payload = {
+        source: await buildSourceFor(action),
+      };
       btn.style.background = "#555";
-      const res = await sendToOpenLapis(payload);
-
-      if (!res.ok) console.error("OpenLapis Error:", res.error);
-      else console.log("OpenLapis:", res.data);
-
+      const res = await sendToMeshranium(appName, action, payload);
+      if (res.ok) {
+        console.info("[uKick] Meshranium", appName, action, "ok");
+      } else {
+        console.error(
+          "[uKick] Meshranium",
+          appName,
+          action,
+          "failed:",
+          res.error,
+        );
+      }
       btn.style.background = res.ok ? "#00b660" : "#d9534f";
       setTimeout(() => {
         btn.style.background = "";
@@ -582,19 +783,43 @@ function setupIntegrations() {
   });
 }
 
-async function refreshOpenLapisStatus() {
-  const dot = document.getElementById("openlapisStatusBadge");
+async function refreshMeshraniumStatus() {
+  const dot = document.getElementById("meshraniumStatusBadge");
+  const text = document.getElementById("meshraniumStatusText");
   if (!dot) return;
 
-  dot.className = "ol-status-dot";
-  dot.title = "";
+  dot.className = "meshranium-status-dot connecting";
+  dot.title = i18n("int_state_checking");
+  if (text) text.textContent = "";
 
-  const status = await getOpenLapisStatus();
-  dot.className = "ol-status-dot " + (status.connected ? "online" : "offline");
-  dot.title = status.connected
-    ? "OpenLapis: connected"
-    : "OpenLapis: not connected";
+  const status = await getMeshraniumStatus();
+  let state;
+  let message;
+  if (status.mobile) {
+    state = "online";
+    message = i18n("int_status_mobile");
+  } else if (!status.connected) {
+    state = status.reason === "disabled" ? "disabled" : "offline";
+    message =
+      status.reason === "no-permission"
+        ? i18n("int_status_no_permission")
+        : status.reason === "disabled"
+          ? ""
+          : i18n("int_status_host_missing");
+  } else {
+    state = "online";
+    message = i18n("int_status_connected");
+  }
+  dot.className = "meshranium-status-dot " + state;
+  dot.title = i18n("int_state_" + state);
+  if (text) text.textContent = message;
 }
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.enableIntegrationsToggle) {
+    refreshMeshraniumStatus();
+  }
+});
 
 function setupEventListeners() {
   const translations = {
@@ -664,13 +889,15 @@ function setupEventListeners() {
     subIntervalLabel: chrome.i18n.getMessage("options_sub_interval"),
 
     options_integrations: chrome.i18n.getMessage("options_integrations"),
-    int_openlapis_exp: chrome.i18n.getMessage("int_openlapis_exp"),
+    int_meshranium_exp: chrome.i18n.getMessage("int_meshranium_exp"),
     int_config_title: chrome.i18n.getMessage("int_config_title"),
     int_config_desktop: chrome.i18n.getMessage("int_config_desktop"),
     int_config_desktop_li1: chrome.i18n.getMessage("int_config_desktop_li1"),
     int_config_desktop_li2: chrome.i18n.getMessage("int_config_desktop_li2"),
     int_config_mobile: chrome.i18n.getMessage("int_config_mobile"),
     int_config_mobile_p: chrome.i18n.getMessage("int_config_mobile_p"),
+    int_config_desktop_li3: chrome.i18n.getMessage("int_config_desktop_li3"),
+    int_config_mobile_li2: chrome.i18n.getMessage("int_config_mobile_li2"),
   };
 
   function setLabelText(el, text) {
@@ -739,6 +966,12 @@ function setupEventListeners() {
         else el.textContent = text;
       } else el.textContent = text;
     }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    const text = i18n(key);
+    if (text !== key) el.placeholder = text;
   });
 
   document
@@ -1088,6 +1321,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  const disableBlockButtonsToggle = document.getElementById(
+    "disableBlockButtonsToggle",
+  );
+
+  if (disableBlockButtonsToggle) {
+    chrome.storage.local.get(
+      ["disableBlockButtons"],
+      ({ disableBlockButtons = false }) => {
+        disableBlockButtonsToggle.checked = disableBlockButtons;
+      },
+    );
+
+    disableBlockButtonsToggle.addEventListener("change", async () => {
+      await chrome.storage.local.set({
+        disableBlockButtons: disableBlockButtonsToggle.checked,
+      });
+    });
+  }
+
   const hoverBlockButtonsToggle = document.getElementById(
     "hoverBlockButtonsToggle",
   );
@@ -1202,11 +1454,12 @@ document.addEventListener("DOMContentLoaded", () => {
     permissions: ["nativeMessaging"],
   });
 
+  bindListFilters();
   setupSubscriptionEvents();
   renderSubscriptions();
 
   setupIntegrations();
-  refreshOpenLapisStatus();
+  refreshMeshraniumStatus();
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName === "local" && changes.remoteSubscriptions) {

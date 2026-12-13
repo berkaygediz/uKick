@@ -22,9 +22,6 @@
     "popup_filtering": {
         "message": "Filtering"
     },
-    "popup_status": {
-        "message": "Status"
-    },
     "popup_channels": {
         "message": "Channels"
     },
@@ -100,15 +97,6 @@
     "platform_redirect_label": {
         "message": "TV Mode"
     },
-    "platform_web": {
-        "message": "Web (kick.com)"
-    },
-    "platform_webos": {
-        "message": "webOS (webos.kick.com)"
-    },
-    "platform_tizen": {
-        "message": "Tizen (tizen.kick.com)"
-    },
     "btn_unblock_channel": {
         "message": "Unblock this channel"
     },
@@ -174,12 +162,6 @@
     "options_sub_updating": {
         "message": "Syncing..."
     },
-    "options_sub_updated": {
-        "message": "Done!"
-    },
-    "options_sub_update_error": {
-        "message": "Error!"
-    },
     "alert_duplicate_url": {
         "message": "This URL already exists."
     },
@@ -234,38 +216,26 @@
     "btn_remove": {
         "message": "Remove"
     },
-    "options_add_all": {
-        "message": "Add all"
-    },
-    "suggestion_missing_items": {
-        "message": " missing items in preloaded list."
-    },
-    "suggestion_items_count": {
-        "message": " items."
-    },
-    "error_loading_suggestions": {
-        "message": "Error loading suggestions:"
-    },
     "options_integrations": {
         "message": "Integrations"
     },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
+    "int_meshranium_exp": {
+        "message": "Meshranium"
     },
     "int_action_documentize": {
-        "message": "Documentize"
+        "message": "Chat as Document"
     },
     "int_action_send_details": {
-        "message": "Send Details"
+        "message": "Stream Details"
     },
     "int_action_summarize_llm": {
         "message": "Summarize (LLM)"
     },
     "int_action_import_table": {
-        "message": "Import Table"
+        "message": "Blocked List as Table"
     },
     "int_action_extract_authors": {
-        "message": "Extract Authors"
+        "message": "Chat Authors"
     },
     "int_action_export_blocked_items": {
         "message": "Export Blocked Items"
@@ -274,22 +244,7 @@
         "message": "Push"
     },
     "int_config_title": {
-        "message": "Configure"
-    },
-    "int_config_desktop": {
-        "message": "Desktop"
-    },
-    "int_config_desktop_li1": {
-        "message": "Latest version apps installed"
-    },
-    "int_config_desktop_li2": {
-        "message": "Native messaging host registered"
-    },
-    "int_config_mobile": {
-        "message": "Mobile"
-    },
-    "int_config_mobile_p": {
-        "message": "OpenLapis Connect app coming soon."
+        "message": "Setup"
     },
     "overlay_users": {
         "message": "Users"
@@ -377,5 +332,104 @@
     },
     "btn_reset_defaults": {
         "message": "Reset to defaults"
+    },
+    "int_status_connected": {
+        "message": "Meshranium Connect connected."
+    },
+    "int_status_no_permission": {
+        "message": "Native Messaging permission was not granted."
+    },
+    "int_status_host_missing": {
+        "message": "Native host is not installed or authorized."
+    },
+    "int_status_mobile": {
+        "message": "Mobile transfer ready."
+    },
+    "int_btn_mobile": {
+        "message": "Send (Mobile)"
+    },
+    "int_soon": {
+        "message": "Soon"
+    },
+    "int_config_desktop": {
+        "message": "Desktop"
+    },
+    "int_config_desktop_li1": {
+        "message": "Install Meshranium Connect on this computer"
+    },
+    "int_config_desktop_li2": {
+        "message": "Start it and keep it in the tray"
+    },
+    "int_config_mobile": {
+        "message": "Mobile"
+    },
+    "int_config_mobile_p": {
+        "message": "Install Meshranium Mobile on your phone"
+    },
+    "int_state_online": {
+        "message": "Connected"
+    },
+    "int_state_offline": {
+        "message": "Not connected"
+    },
+    "int_state_disabled": {
+        "message": "Off"
+    },
+    "int_state_checking": {
+        "message": "Checking..."
+    },
+    "int_config_desktop_li3": {
+        "message": "This extension connects to it automatically"
+    },
+    "int_config_mobile_li2": {
+        "message": "Pair once with a code from Meshranium Connect"
+    },
+
+    "options_export_subs": {
+        "message": "Export Subscriptions"
+    },
+
+    "options_import_subs": {
+        "message": "Import Subscriptions"
+    },
+
+    "alert_sub_import_success": {
+        "message": "Subscriptions imported."
+    },
+
+    "alert_sub_import_invalid": {
+        "message": "Invalid subscription file."
+    },
+
+    "options_sort_default": {
+        "message": "Default"
+    },
+
+    "options_sort_az": {
+        "message": "A-Z"
+    },
+
+    "options_sort_za": {
+        "message": "Z-A"
+    },
+
+    "options_add_tag": {
+        "message": "Add Tag"
+    },
+
+    "options_search": {
+        "message": "Search..."
+    },
+
+    "sub_type_channels": {
+        "message": "Channels"
+    },
+
+    "sub_type_categories": {
+        "message": "Categories"
+    },
+
+    "sub_type_tags": {
+        "message": "Tags"
     }
 }

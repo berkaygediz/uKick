@@ -29,7 +29,7 @@ function updateStatsUI() {
     activeUIElement = document.createElement("div");
     activeUIElement.className = "flex items-center gap-2 text-sm font-bold";
     activeUIElement.style.marginLeft = "4px";
-    activeUIElement.innerHTML = `<button type="button" id="ukick-au-stat-btn" class="ukick-au-stat" style="color:#53fc18">${ICON_USER}<span class="uk-u">0</span></button><div class="flex items-center gap-1 text-white" style="color:#ffffff">${ICON_CHAT}<span class="uk-m">0</span></div>`;
+    activeUIElement.innerHTML = `<button type="button" id="ukick-au-stat-btn" class="ukick-au-stat" style="color:var(--color-kick-voltGreen-150,#53fc18)">${ICON_USER}<span class="uk-u">0</span></button><div class="flex items-center gap-1">${ICON_CHAT}<span class="uk-m">0</span></div>`;
     const statBtn = activeUIElement.querySelector("#ukick-au-stat-btn");
     const usersTitle = msg("btn_active_users", "Active users");
     statBtn.title = usersTitle;
@@ -187,7 +187,7 @@ function buildOverlay() {
       .au-close-btn { background: none; border: none; color: #A8ADB3; cursor: pointer; font-size: 18px; }
       .au-search-wrap { padding: 8px 16px 4px; position: sticky; top: 46px; background: rgba(25,27,31,.98); z-index: 10; border-bottom: 1px solid #24272c; margin-bottom: 4px; }
       .au-search-input { width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 6px; border: 1px solid #3f4349; background: #18191c; color: #F4F5F6; outline: none; font-size: 13px; }
-      .au-search-input:focus { border-color: #53fc18; }
+      .au-search-input:focus { border-color: var(--color-kick-voltGreen-150, #53fc18); }
       .au-list { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 6px; }
       .au-category-title { color: #A8ADB3; font-size: 11px; letter-spacing: 0.5px; margin-top: 8px; margin-bottom: 4px; font-weight: 600; }
       .au-user { padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: 500; }

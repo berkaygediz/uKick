@@ -1,4 +1,4 @@
-// uKick — main
+// uKick - main
 
 import { injectButtonStyles } from "./core/styles.js";
 import { clearSearchHistory, debounce } from "./core/utils.js";

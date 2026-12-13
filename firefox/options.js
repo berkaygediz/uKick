@@ -1,11 +1,36 @@
 import { showCenterToast } from "./modules/core/utils.js";
 import {
-  getOpenLapisStatus,
-  sendToOpenLapis,
-} from "./modules/integrations/openlapisStatus.js";
+  getMeshraniumStatus,
+  sendToMeshranium,
+} from "./modules/integrations/meshraniumStatus.js";
 
 function normalize(str) {
   return str.trim().toLowerCase();
+}
+
+const listFilters = {
+  blockedChannels: { query: "", sort: "default" },
+  blockedCategories: { query: "", sort: "default" },
+  blockedTags: { query: "", sort: "default" },
+};
+
+function applyListFilter(storageKey, items) {
+  const state = listFilters[storageKey];
+  const q = state.query.trim().toLowerCase();
+  const out = q
+    ? items.filter((item) => String(item).toLowerCase().includes(q))
+    : [...items];
+  if (state.sort === "az" || state.sort === "za") {
+    const dir = state.sort === "za" ? -1 : 1;
+    out.sort(
+      (a, b) =>
+        String(a).localeCompare(String(b), undefined, {
+          numeric: true,
+          sensitivity: "base",
+        }) * dir,
+    );
+  }
+  return out;
 }
 
 function createListItem(name, onRemove) {
@@ -33,7 +58,7 @@ const SUGGESTIONS_DATA = {
 };
 
 async function addSuggestedItem(storageKey, item) {
-  const data = await browser.storage.local.get([storageKey]);
+  const data = await chrome.storage.local.get([storageKey]);
   const list = JSON.parse(data[storageKey] || "[]");
 
   if (list.some((i) => normalize(i) === normalize(item))) {
@@ -41,7 +66,7 @@ async function addSuggestedItem(storageKey, item) {
   }
 
   list.push(item);
-  await browser.storage.local.set({ [storageKey]: JSON.stringify(list) });
+  await chrome.storage.local.set({ [storageKey]: JSON.stringify(list) });
 
   if (storageKey === "blockedCategories") loadBlockedCategories();
   if (storageKey === "blockedTags") loadBlockedTags();
@@ -66,7 +91,7 @@ function renderSuggestions(containerId, storageKey, currentList) {
   container.style.display = "block";
 
   const suggestionsText =
-    browser.i18n.getMessage("options_suggestions") || "SUGGESTIONS:";
+    chrome.i18n.getMessage("options_suggestions") || "SUGGESTIONS:";
 
   let html = `<div style="font-size: 13px; color: #b2ff59; margin-bottom: 5px; margin-top: 10px; font-weight: bold;">${suggestionsText}</div>`;
   html += `<div class="btn-group" style="flex-wrap: wrap;">`;
@@ -86,21 +111,21 @@ function renderSuggestions(containerId, storageKey, currentList) {
 }
 
 async function loadBlockedChannels() {
-  const data = await browser.storage.local.get(["blockedChannels"]);
+  const data = await chrome.storage.local.get(["blockedChannels"]);
   const channels = JSON.parse(data.blockedChannels || "[]");
 
   const channelList = document.getElementById("channelList");
   const channelTitle = document.getElementById("channelTitle");
 
-  const titleBase = browser.i18n.getMessage("options_blocked_channels");
+  const titleBase = chrome.i18n.getMessage("options_blocked_channels");
   channelTitle.textContent = `${titleBase} (${channels.length})`;
   channelList.innerHTML = "";
 
   const fragment = document.createDocumentFragment();
-  channels.forEach((name) => {
+  applyListFilter("blockedChannels", channels).forEach((name) => {
     const li = createListItem(name, async (toRemove) => {
       const filtered = channels.filter((c) => c !== toRemove);
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         blockedChannels: JSON.stringify(filtered),
       });
       loadBlockedChannels();
@@ -111,21 +136,21 @@ async function loadBlockedChannels() {
 }
 
 async function loadBlockedCategories() {
-  const data = await browser.storage.local.get(["blockedCategories"]);
+  const data = await chrome.storage.local.get(["blockedCategories"]);
   const categories = JSON.parse(data.blockedCategories || "[]");
 
   const categoryList = document.getElementById("categoryList");
   const categoryTitle = document.getElementById("categoryTitle");
 
-  const titleBase = browser.i18n.getMessage("options_blocked_categories");
+  const titleBase = chrome.i18n.getMessage("options_blocked_categories");
   categoryTitle.textContent = `${titleBase} (${categories.length})`;
   categoryList.innerHTML = "";
 
   const fragment = document.createDocumentFragment();
-  categories.forEach((name) => {
+  applyListFilter("blockedCategories", categories).forEach((name) => {
     const li = createListItem(name, async (toRemove) => {
       const filtered = categories.filter((c) => c !== toRemove);
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         blockedCategories: JSON.stringify(filtered),
       });
       loadBlockedCategories();
@@ -137,23 +162,23 @@ async function loadBlockedCategories() {
 }
 
 async function loadBlockedTags() {
-  const data = await browser.storage.local.get(["blockedTags"]);
+  const data = await chrome.storage.local.get(["blockedTags"]);
   const tags = JSON.parse(data.blockedTags || "[]");
 
   const tagList = document.getElementById("tagList");
   const tagTitle = document.getElementById("tagTitle");
 
   const titleBase =
-    browser.i18n.getMessage("options_blocked_tags") || "Blocked Tags";
+    chrome.i18n.getMessage("options_blocked_tags") || "Blocked Tags";
   tagTitle.textContent = `${titleBase} (${tags.length})`;
 
   tagList.innerHTML = "";
 
   const fragment = document.createDocumentFragment();
-  tags.forEach((name) => {
+  applyListFilter("blockedTags", tags).forEach((name) => {
     const li = createListItem(name, async (toRemove) => {
       const filtered = tags.filter((t) => t !== toRemove);
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         blockedTags: JSON.stringify(filtered),
       });
       loadBlockedTags();
@@ -169,7 +194,7 @@ async function addItem(storageKey, inputId) {
   const newItem = input.value.trim();
   if (!newItem) return;
 
-  const data = await browser.storage.local.get([storageKey]);
+  const data = await chrome.storage.local.get([storageKey]);
   const list = JSON.parse(data[storageKey] || "[]");
 
   if (list.some((item) => normalize(item) === normalize(newItem))) {
@@ -179,7 +204,7 @@ async function addItem(storageKey, inputId) {
   }
 
   list.push(newItem);
-  await browser.storage.local.set({ [storageKey]: JSON.stringify(list) });
+  await chrome.storage.local.set({ [storageKey]: JSON.stringify(list) });
   input.value = "";
 
   switch (storageKey) {
@@ -196,7 +221,7 @@ async function addItem(storageKey, inputId) {
 }
 
 async function exportList(storageKey) {
-  const data = await browser.storage.local.get([storageKey]);
+  const data = await chrome.storage.local.get([storageKey]);
   const list = JSON.parse(data[storageKey] || "[]");
 
   const blob = new Blob([JSON.stringify(list, null, 2)], {
@@ -222,12 +247,12 @@ async function importList(storageKey) {
       const importedList = JSON.parse(text);
       if (!Array.isArray(importedList)) throw new Error("Invalid format");
 
-      const data = await browser.storage.local.get([storageKey]);
+      const data = await chrome.storage.local.get([storageKey]);
       const currentList = JSON.parse(data[storageKey] || "[]");
       const merged = [
         ...new Set([...currentList, ...importedList.map(normalize)]),
       ];
-      await browser.storage.local.set({ [storageKey]: JSON.stringify(merged) });
+      await chrome.storage.local.set({ [storageKey]: JSON.stringify(merged) });
 
       if (storageKey === "blockedChannels") {
         loadBlockedChannels();
@@ -247,7 +272,7 @@ async function importList(storageKey) {
 
 async function clearList(storageKey) {
   if (confirm(`Are you sure you want to clear all items in ${storageKey}?`)) {
-    await browser.storage.local.set({ [storageKey]: "[]" });
+    await chrome.storage.local.set({ [storageKey]: "[]" });
     if (storageKey === "blockedChannels") {
       loadBlockedChannels();
     } else if (storageKey === "blockedCategories") {
@@ -260,7 +285,8 @@ async function clearList(storageKey) {
 
 function toggleChannelsSection(show) {
   const display = show ? "block" : "none";
-  document.getElementById("channelsControls").style.display = display;
+  const controls = document.getElementById("channelsControls");
+  controls.style.display = show ? "grid" : "none";
   document.getElementById("channelList").style.display = display;
   document.getElementById("channelInput").style.display = display;
   document.getElementById("addChannelBtn").style.display = display;
@@ -272,7 +298,8 @@ function toggleChannelsSection(show) {
 
 function toggleCategoriesSection(show) {
   const display = show ? "block" : "none";
-  document.getElementById("categoriesControls").style.display = display;
+  const controls = document.getElementById("categoriesControls");
+  controls.style.display = show ? "grid" : "none";
   document.getElementById("categoryList").style.display = display;
   document.getElementById("categoryInput").style.display = display;
   document.getElementById("addCategoryBtn").style.display = display;
@@ -288,7 +315,8 @@ function toggleCategoriesSection(show) {
 
 function toggleTagsSection(show) {
   const display = show ? "block" : "none";
-  document.getElementById("tagsControls").style.display = display;
+  const controls = document.getElementById("tagsControls");
+  controls.style.display = show ? "grid" : "none";
   document.getElementById("tagList").style.display = display;
   document.getElementById("tagInput").style.display = display;
   document.getElementById("addTagBtn").style.display = display;
@@ -303,21 +331,9 @@ function toggleTagsSection(show) {
 }
 
 function i18n(key, substitutions) {
-  if (typeof chrome !== "undefined" && browser.i18n)
-    return browser.i18n.getMessage(key, substitutions) || key;
+  if (typeof chrome !== "undefined" && chrome.i18n)
+    return chrome.i18n.getMessage(key, substitutions) || key;
   return key;
-}
-
-async function checkAndRequestPermission(permissionObj) {
-  if (await browser.permissions.contains(permissionObj)) {
-    return true;
-  }
-  try {
-    return await browser.permissions.request(permissionObj);
-  } catch (e) {
-    console.error("Permission request failed", e);
-    return false;
-  }
 }
 
 async function setupFeatureToggle(toggleId, contentId, permissionObj) {
@@ -325,18 +341,10 @@ async function setupFeatureToggle(toggleId, contentId, permissionObj) {
   const content = document.getElementById(contentId);
   if (!toggle) return;
 
-  const hasPermission = await browser.permissions.contains(permissionObj);
-  const storedPref = (await browser.storage.local.get(toggleId))[toggleId];
+  const hasPermission = await chrome.permissions.contains(permissionObj);
+  const storedPref = (await chrome.storage.local.get(toggleId))[toggleId];
 
-  if (hasPermission && storedPref === undefined) {
-    await browser.storage.local.set({ [toggleId]: true });
-  }
-
-  let isEnabled = storedPref && hasPermission;
-
-  if (!hasPermission && storedPref) {
-    isEnabled = false;
-  }
+  let isEnabled = storedPref === true && hasPermission;
 
   toggle.checked = isEnabled;
 
@@ -350,9 +358,14 @@ async function setupFeatureToggle(toggleId, contentId, permissionObj) {
 
   toggle.addEventListener("change", async () => {
     if (toggle.checked) {
-      const granted = await checkAndRequestPermission(permissionObj);
+      const granted = await chrome.permissions
+        .request(permissionObj)
+        .catch((e) => {
+          console.error("Permission request failed", e);
+          return false;
+        });
       if (granted) {
-        await browser.storage.local.set({ [toggleId]: true });
+        await chrome.storage.local.set({ [toggleId]: true });
         if (content) content.classList.remove("section-content-disabled");
       } else {
         toggle.checked = false;
@@ -360,9 +373,10 @@ async function setupFeatureToggle(toggleId, contentId, permissionObj) {
         alert("Permission denied. Feature cannot be enabled.");
       }
     } else {
-      await browser.storage.local.set({ [toggleId]: false });
+      await chrome.storage.local.set({ [toggleId]: false });
       if (content) content.classList.add("section-content-disabled");
     }
+    if (toggleId === "enableIntegrationsToggle") refreshMeshraniumStatus();
   });
 }
 
@@ -383,7 +397,7 @@ function timeAgo(timestamp) {
 }
 
 function renderSubscriptions() {
-  browser.storage.local.get(
+  chrome.storage.local.get(
     ["remoteSubscriptions", "syncIntervalMinutes"],
     (result) => {
       const subs = result.remoteSubscriptions || [];
@@ -431,7 +445,7 @@ function renderSubscriptions() {
         syncBtn.title = i18n("btn_update_now");
         syncBtn.onclick = async () => {
           syncBtn.style.color = "#00b660";
-          browser.runtime.sendMessage(
+          chrome.runtime.sendMessage(
             { action: "syncUrl", url: sub.url },
             (res) => {
               syncBtn.style.color = res?.success ? "#8bc34a" : "#d9534f";
@@ -446,7 +460,7 @@ function renderSubscriptions() {
         removeBtn.title = i18n("btn_remove");
         removeBtn.onclick = async () => {
           const updatedSubs = subs.filter((s) => s.url !== sub.url);
-          await browser.storage.local.set({ remoteSubscriptions: updatedSubs });
+          await chrome.storage.local.set({ remoteSubscriptions: updatedSubs });
           renderSubscriptions();
         };
 
@@ -464,6 +478,100 @@ function renderSubscriptions() {
   );
 }
 
+async function exportSubscriptions() {
+  const { remoteSubscriptions } = await chrome.storage.local.get(
+    "remoteSubscriptions",
+  );
+  const blob = new Blob([JSON.stringify(remoteSubscriptions || [], null, 2)], {
+    type: "application/json",
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ukick-subscriptions.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function importSubscriptions() {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".json,application/json";
+  input.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const imported = JSON.parse(await file.text());
+      if (!Array.isArray(imported)) throw new Error("Invalid format");
+      const valid = imported.filter(
+        (item) =>
+          item &&
+          typeof item.url === "string" &&
+          ["channels", "categories", "tags"].includes(item.type),
+      );
+      if (!valid.length) throw new Error("No valid subscriptions");
+
+      const { remoteSubscriptions } = await chrome.storage.local.get(
+        "remoteSubscriptions",
+      );
+      const merged = [...(remoteSubscriptions || [])];
+      const urls = new Set(merged.map((item) => item.url));
+      for (const item of valid) {
+        if (urls.has(item.url)) continue;
+        urls.add(item.url);
+        const data = Array.isArray(item.data)
+          ? item.data.filter((value) => typeof value === "string")
+          : [];
+        merged.push({
+          url: item.url,
+          type: item.type,
+          data,
+          count: data.length,
+          lastSync: Number(item.lastSync) || 0,
+        });
+      }
+      await chrome.storage.local.set({ remoteSubscriptions: merged });
+      renderSubscriptions();
+      alert(i18n("alert_sub_import_success"));
+    } catch (err) {
+      alert(i18n("alert_sub_import_invalid"));
+    }
+  };
+  input.click();
+}
+
+function bindListFilters() {
+  [
+    ["channelSearch", "channelSort", "blockedChannels", loadBlockedChannels],
+    [
+      "categorySearch",
+      "categorySort",
+      "blockedCategories",
+      loadBlockedCategories,
+    ],
+    ["tagSearch", "tagSort", "blockedTags", loadBlockedTags],
+  ].forEach((entry) => {
+    const searchId = entry[0];
+    const sortId = entry[1];
+    const storageKey = entry[2];
+    const reload = entry[3];
+    const search = document.getElementById(searchId);
+    if (search) {
+      search.addEventListener("input", () => {
+        listFilters[storageKey].query = search.value;
+        reload();
+      });
+    }
+    const sort = document.getElementById(sortId);
+    if (sort) {
+      sort.addEventListener("change", () => {
+        listFilters[storageKey].sort = sort.value;
+        reload();
+      });
+    }
+  });
+}
+
 function setupSubscriptionEvents() {
   const subUrlInput = document.getElementById("subUrlInput");
   const subTypeSelect = document.getElementById("subTypeSelect");
@@ -474,40 +582,30 @@ function setupSubscriptionEvents() {
   if (!addSubBtn) return;
 
   addSubBtn.addEventListener("click", async () => {
-    let url = subUrlInput.value.trim();
+    const url = subUrlInput.value.trim();
     const type = subTypeSelect.value;
     if (!url) return;
 
-    let urlObj;
     try {
-      const withScheme = /^[a-z][a-z\d+.-]*:\/\//i.test(url)
-        ? url
-        : `https://${url}`;
-      urlObj = new URL(withScheme);
-      if (urlObj.protocol !== "http:" && urlObj.protocol !== "https:") {
-        throw new Error("unsupported protocol");
+      const urlObj = new URL(url);
+      const hasPermission = await chrome.permissions.contains({
+        origins: [`${urlObj.origin}/*`],
+      });
+      if (!hasPermission) {
+        const granted = await chrome.permissions.request({
+          origins: [`${urlObj.origin}/*`],
+        });
+        if (!granted) {
+          alert(i18n("alert_permission_denied"));
+          return;
+        }
       }
-      url = urlObj.href;
-    } catch {
+    } catch (err) {
       alert(i18n("alert_invalid_url"));
       return;
     }
 
-    try {
-      const granted = await browser.permissions.request({
-        origins: [`${urlObj.origin}/*`],
-      });
-      if (!granted) {
-        alert(i18n("alert_permission_denied"));
-        return;
-      }
-    } catch (e) {
-      console.error("Permission request failed", e);
-      alert(i18n("alert_permission_denied"));
-      return;
-    }
-
-    const { remoteSubscriptions } = await browser.storage.local.get(
+    const { remoteSubscriptions } = await chrome.storage.local.get(
       "remoteSubscriptions",
     );
     const subs = remoteSubscriptions || [];
@@ -517,27 +615,35 @@ function setupSubscriptionEvents() {
     }
 
     subs.push({ url, type, lastSync: 0, count: 0, data: [] });
-    await browser.storage.local.set({ remoteSubscriptions: subs });
+    await chrome.storage.local.set({ remoteSubscriptions: subs });
     subUrlInput.value = "";
     renderSubscriptions();
-    browser.runtime.sendMessage({ action: "syncUrl", url }, () =>
+    chrome.runtime.sendMessage({ action: "syncUrl", url }, () =>
       renderSubscriptions(),
     );
   });
 
   syncIntervalSelect.addEventListener("change", async () => {
     const interval = parseFloat(syncIntervalSelect.value);
-    await browser.storage.local.set({ syncIntervalMinutes: interval });
-    browser.runtime.sendMessage({
+    await chrome.storage.local.set({ syncIntervalMinutes: interval });
+    chrome.runtime.sendMessage({
       action: "setSyncInterval",
       intervalMinutes: interval,
     });
   });
 
+  const exportSubsBtn = document.getElementById("exportSubsBtn");
+  if (exportSubsBtn)
+    exportSubsBtn.addEventListener("click", exportSubscriptions);
+
+  const importSubsBtn = document.getElementById("importSubsBtn");
+  if (importSubsBtn)
+    importSubsBtn.addEventListener("click", importSubscriptions);
+
   updateAllBtn.addEventListener("click", async () => {
     updateAllBtn.disabled = true;
     updateAllBtn.textContent = i18n("options_sub_updating");
-    browser.runtime.sendMessage({ action: "syncAll" }, (res) => {
+    chrome.runtime.sendMessage({ action: "syncAll" }, (res) => {
       updateAllBtn.disabled = false;
       updateAllBtn.textContent = i18n("options_sub_update_all");
       renderSubscriptions();
@@ -553,37 +659,122 @@ function setupIntegrations() {
       const isActive = header.classList.contains("active");
       header.classList.toggle("active", !isActive);
       content.style.display = isActive ? "none" : "block";
-      if (!isActive) refreshOpenLapisStatus();
+      if (!isActive) refreshMeshraniumStatus();
     });
   });
 
-  function buildPayload(appName, action) {
-    let source = {},
-      options = {};
-    if (appName === "SolidWriting") {
-      if (action === "documentize") source = { type: "text", content: "test" };
-      else source = { type: "details", content: { id: "1", title: "test" } };
-    } else if (appName === "SolidSheets") {
-      if (action === "import_table") source = { type: "csv", content: "a,b,c" };
-      else source = { type: "list", content: ["u1", "u2"] };
+  async function buildSourceFor(action) {
+    const data = await chrome.storage.local.get([
+      "blockedChannels",
+      "blockedCategories",
+      "blockedTags",
+    ]);
+    const parse = (v) => {
+      try {
+        const list = JSON.parse(v || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    };
+    const channels = parse(data.blockedChannels);
+    const categories = parse(data.blockedCategories);
+    const tags = parse(data.blockedTags);
+    if (action === "import_table") {
+      const rows = [
+        ...channels.map((c) => [
+          "Channel",
+          typeof c === "object"
+            ? c.name || c.id || JSON.stringify(c)
+            : String(c),
+        ]),
+        ...categories.map((c) => ["Category", String(c)]),
+        ...tags.map((t) => ["Tag", String(t)]),
+      ];
+      return {
+        type: "table",
+        title: "uKick Blocked Summary",
+        headers: ["Kind", "Value"],
+        rows,
+      };
     }
-    return { app: appName, action, source, options };
+    if (action === "export_blocked_items") {
+      return {
+        type: "blocked_items",
+        content: { channels, categories, tags },
+      };
+    }
+    const lines = [
+      ...channels.map(
+        (c) =>
+          `Channel: ${typeof c === "object" ? c.name || c.id || JSON.stringify(c) : String(c)}`,
+      ),
+      ...categories.map((c) => `Category: ${String(c)}`),
+      ...tags.map((t) => `Tag: ${String(t)}`),
+    ];
+    return {
+      type: "text",
+      title: "uKick Blocked Summary",
+      content: lines.length ? lines.join("\n") : "No blocked items.",
+    };
   }
 
-  document.querySelectorAll(".int-btn").forEach((btn) => {
+  function toBase64Url(bytes) {
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000)
+      binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(binary)
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
+  }
+
+  document.querySelectorAll(".int-actions-row .int-btn").forEach((btn) => {
     btn.addEventListener("click", async (e) => {
       e.stopPropagation();
       const item = btn.closest(".int-item");
       const appName = btn.getAttribute("data-app");
-      const action = item.querySelector(".int-action-select")?.value || "test";
-      const payload = buildPayload(appName, action);
+      const action = item.querySelector(".int-action-select")?.value;
+      if (!action) return;
 
+      if (btn.classList.contains("int-btn-mobile")) {
+        btn.style.background = "#555";
+        setTimeout(() => {
+          btn.style.background = "";
+        }, 1500);
+        const source = await buildSourceFor(action);
+        const message = {
+          v: 1,
+          id: Math.random().toString(36).slice(2, 14),
+          origin: "mobile",
+          app: appName.toLowerCase(),
+          action,
+          payload: { source },
+        };
+        const d = toBase64Url(
+          new TextEncoder().encode(JSON.stringify(message)),
+        );
+        console.info("[uKick] Meshranium mobile", appName, action);
+        window.location.href = `meshranium://${appName.toLowerCase()}/${action}?d=${d}`;
+        return;
+      }
+
+      const payload = {
+        source: await buildSourceFor(action),
+      };
       btn.style.background = "#555";
-      const res = await sendToOpenLapis(payload);
-
-      if (!res.ok) console.error("OpenLapis Error:", res.error);
-      else console.log("OpenLapis:", res.data);
-
+      const res = await sendToMeshranium(appName, action, payload);
+      if (res.ok) {
+        console.info("[uKick] Meshranium", appName, action, "ok");
+      } else {
+        console.error(
+          "[uKick] Meshranium",
+          appName,
+          action,
+          "failed:",
+          res.error,
+        );
+      }
       btn.style.background = res.ok ? "#00b660" : "#d9534f";
       setTimeout(() => {
         btn.style.background = "";
@@ -592,95 +783,121 @@ function setupIntegrations() {
   });
 }
 
-async function refreshOpenLapisStatus() {
-  const dot = document.getElementById("openlapisStatusBadge");
+async function refreshMeshraniumStatus() {
+  const dot = document.getElementById("meshraniumStatusBadge");
+  const text = document.getElementById("meshraniumStatusText");
   if (!dot) return;
 
-  dot.className = "ol-status-dot";
-  dot.title = "";
+  dot.className = "meshranium-status-dot connecting";
+  dot.title = i18n("int_state_checking");
+  if (text) text.textContent = "";
 
-  const status = await getOpenLapisStatus();
-  dot.className = "ol-status-dot " + (status.connected ? "online" : "offline");
-  dot.title = status.connected
-    ? "OpenLapis: connected"
-    : "OpenLapis: not connected";
+  const status = await getMeshraniumStatus();
+  let state;
+  let message;
+  if (status.mobile) {
+    state = "online";
+    message = i18n("int_status_mobile");
+  } else if (!status.connected) {
+    state = status.reason === "disabled" ? "disabled" : "offline";
+    message =
+      status.reason === "no-permission"
+        ? i18n("int_status_no_permission")
+        : status.reason === "disabled"
+          ? ""
+          : i18n("int_status_host_missing");
+  } else {
+    state = "online";
+    message = i18n("int_status_connected");
+  }
+  dot.className = "meshranium-status-dot " + state;
+  dot.title = i18n("int_state_" + state);
+  if (text) text.textContent = message;
 }
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.enableIntegrationsToggle) {
+    refreshMeshraniumStatus();
+  }
+});
 
 function setupEventListeners() {
   const translations = {
-    channelTitle: browser.i18n.getMessage("options_blocked_channels"),
-    categoryTitle: browser.i18n.getMessage("options_blocked_categories"),
-    tagTitle: browser.i18n.getMessage("options_blocked_tags"),
+    channelTitle: chrome.i18n.getMessage("options_blocked_channels"),
+    categoryTitle: chrome.i18n.getMessage("options_blocked_categories"),
+    tagTitle: chrome.i18n.getMessage("options_blocked_tags"),
 
-    showChannelsBtn: browser.i18n.getMessage("options_show"),
-    showCategoriesBtn: browser.i18n.getMessage("options_show"),
-    showTagsBtn: browser.i18n.getMessage("options_show"),
+    showChannelsBtn: chrome.i18n.getMessage("options_show"),
+    showCategoriesBtn: chrome.i18n.getMessage("options_show"),
+    showTagsBtn: chrome.i18n.getMessage("options_show"),
 
-    exportChannelsBtn: browser.i18n.getMessage("options_export"),
-    importChannelsBtn: browser.i18n.getMessage("options_import"),
-    clearChannelsBtn: browser.i18n.getMessage("options_clear_all"),
-    refreshChannelsBtn: browser.i18n.getMessage("options_refresh"),
-    addChannelBtn: browser.i18n.getMessage("options_add_channel"),
+    exportChannelsBtn: chrome.i18n.getMessage("options_export"),
+    importChannelsBtn: chrome.i18n.getMessage("options_import"),
+    clearChannelsBtn: chrome.i18n.getMessage("options_clear_all"),
+    refreshChannelsBtn: chrome.i18n.getMessage("options_refresh"),
+    addChannelBtn: chrome.i18n.getMessage("options_add_channel"),
 
-    exportCategoriesBtn: browser.i18n.getMessage("options_export"),
-    importCategoriesBtn: browser.i18n.getMessage("options_import"),
-    clearCategoriesBtn: browser.i18n.getMessage("options_clear_all"),
-    refreshCategoriesBtn: browser.i18n.getMessage("options_refresh"),
-    addCategoryBtn: browser.i18n.getMessage("options_add_category"),
+    exportCategoriesBtn: chrome.i18n.getMessage("options_export"),
+    importCategoriesBtn: chrome.i18n.getMessage("options_import"),
+    clearCategoriesBtn: chrome.i18n.getMessage("options_clear_all"),
+    refreshCategoriesBtn: chrome.i18n.getMessage("options_refresh"),
+    addCategoryBtn: chrome.i18n.getMessage("options_add_category"),
 
-    exportTagsBtn: browser.i18n.getMessage("options_export"),
-    importTagsBtn: browser.i18n.getMessage("options_import"),
-    clearTagsBtn: browser.i18n.getMessage("options_clear_all"),
-    refreshTagsBtn: browser.i18n.getMessage("options_refresh"),
-    addTagBtn: browser.i18n.getMessage("options_add_tags"),
+    exportTagsBtn: chrome.i18n.getMessage("options_export"),
+    importTagsBtn: chrome.i18n.getMessage("options_import"),
+    clearTagsBtn: chrome.i18n.getMessage("options_clear_all"),
+    refreshTagsBtn: chrome.i18n.getMessage("options_refresh"),
+    addTagBtn: chrome.i18n.getMessage("options_add_tags"),
 
-    options_master: browser.i18n.getMessage("popup_filtering"),
-    adaptiveStreamTitle: browser.i18n.getMessage("popup_adaptive_stream"),
-    qualityLabel: browser.i18n.getMessage("popup_quality"),
-    volumeBoostLabel: browser.i18n.getMessage("popup_volume_boost"),
+    options_master: chrome.i18n.getMessage("popup_filtering"),
+    adaptiveStreamTitle: chrome.i18n.getMessage("popup_adaptive_stream"),
+    qualityLabel: chrome.i18n.getMessage("popup_quality"),
+    volumeBoostLabel: chrome.i18n.getMessage("popup_volume_boost"),
 
-    customizationTitle: browser.i18n.getMessage("options_customization"),
-    disableSearchHistoryLabel: browser.i18n.getMessage(
+    customizationTitle: chrome.i18n.getMessage("options_customization"),
+    disableSearchHistoryLabel: chrome.i18n.getMessage(
       "options_disable_search_history",
     ),
-    enableChatBlockingLabel: browser.i18n.getMessage(
+    enableChatBlockingLabel: chrome.i18n.getMessage(
       "options_enable_chat_blocking",
     ),
-    disableBlockButtonsLabel: browser.i18n.getMessage(
+    disableBlockButtonsLabel: chrome.i18n.getMessage(
       "options_hide_block_buttons",
     ),
-    hoverBlockButtonsLabel: browser.i18n.getMessage(
+    hoverBlockButtonsLabel: chrome.i18n.getMessage(
       "options_hover_block_buttons",
     ),
-    enableDanmakuLabel: browser.i18n.getMessage("options_enable_danmaku_chat"),
-    disableActiveUsersLabel: browser.i18n.getMessage(
+    enableDanmakuLabel: chrome.i18n.getMessage("options_enable_danmaku_chat"),
+    disableActiveUsersLabel: chrome.i18n.getMessage(
       "options_disable_active_users",
     ),
-    enableKeyboardVolumeLabel: browser.i18n.getMessage(
+    enableKeyboardVolumeLabel: chrome.i18n.getMessage(
       "options_enable_keyboard_volume",
     ),
 
-    themesTitle: browser.i18n.getMessage("options_themes"),
-    screenshotTitle: browser.i18n.getMessage("options_screenshot"),
-    ambientTitle: browser.i18n.getMessage("options_ambient"),
-    ambientBlurLabel: browser.i18n.getMessage("options_ambient_blur"),
-    ambientOpacityLabel: browser.i18n.getMessage("options_ambient_opacity"),
-    ambientSpreadLabel: browser.i18n.getMessage("options_ambient_spread"),
-    ambientScrimLabel: browser.i18n.getMessage("options_ambient_scrim"),
-    subTitle: browser.i18n.getMessage("options_subscriptions"),
-    subUrlInput: browser.i18n.getMessage("placeholder_remote_url"),
-    addSubBtn: browser.i18n.getMessage("options_sub_add"),
-    updateAllBtn: browser.i18n.getMessage("options_sub_update_all"),
-    subIntervalLabel: browser.i18n.getMessage("options_sub_interval"),
+    themesTitle: chrome.i18n.getMessage("options_themes"),
+    screenshotTitle: chrome.i18n.getMessage("options_screenshot"),
+    ambientTitle: chrome.i18n.getMessage("options_ambient"),
+    ambientBlurLabel: chrome.i18n.getMessage("options_ambient_blur"),
+    ambientOpacityLabel: chrome.i18n.getMessage("options_ambient_opacity"),
+    ambientSpreadLabel: chrome.i18n.getMessage("options_ambient_spread"),
+    ambientScrimLabel: chrome.i18n.getMessage("options_ambient_scrim"),
+    subTitle: chrome.i18n.getMessage("options_subscriptions"),
+    subUrlInput: chrome.i18n.getMessage("placeholder_remote_url"),
+    addSubBtn: chrome.i18n.getMessage("options_sub_add"),
+    updateAllBtn: chrome.i18n.getMessage("options_sub_update_all"),
+    subIntervalLabel: chrome.i18n.getMessage("options_sub_interval"),
 
-    options_integrations: browser.i18n.getMessage("options_integrations"),
-    int_openlapis_exp: browser.i18n.getMessage("int_openlapis_exp"),
-    int_config_title: browser.i18n.getMessage("int_config_title"),
-    int_config_desktop: browser.i18n.getMessage("int_config_desktop"),
-    int_config_desktop_li1: browser.i18n.getMessage("int_config_desktop_li1"),
-    int_config_desktop_li2: browser.i18n.getMessage("int_config_desktop_li2"),
-    int_config_mobile: browser.i18n.getMessage("int_config_mobile"),
-    int_config_mobile_p: browser.i18n.getMessage("int_config_mobile_p"),
+    options_integrations: chrome.i18n.getMessage("options_integrations"),
+    int_meshranium_exp: chrome.i18n.getMessage("int_meshranium_exp"),
+    int_config_title: chrome.i18n.getMessage("int_config_title"),
+    int_config_desktop: chrome.i18n.getMessage("int_config_desktop"),
+    int_config_desktop_li1: chrome.i18n.getMessage("int_config_desktop_li1"),
+    int_config_desktop_li2: chrome.i18n.getMessage("int_config_desktop_li2"),
+    int_config_mobile: chrome.i18n.getMessage("int_config_mobile"),
+    int_config_mobile_p: chrome.i18n.getMessage("int_config_mobile_p"),
+    int_config_desktop_li3: chrome.i18n.getMessage("int_config_desktop_li3"),
+    int_config_mobile_li2: chrome.i18n.getMessage("int_config_mobile_li2"),
   };
 
   function setLabelText(el, text) {
@@ -749,6 +966,12 @@ function setupEventListeners() {
         else el.textContent = text;
       } else el.textContent = text;
     }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    const text = i18n(key);
+    if (text !== key) el.placeholder = text;
   });
 
   document
@@ -838,7 +1061,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (paletteToggle) {
-    browser.storage.local.get(
+    chrome.storage.local.get(
       ["disableWebsitePalette"],
       ({ disableWebsitePalette = true }) => {
         const isEnabled = !disableWebsitePalette;
@@ -849,12 +1072,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     paletteToggle.addEventListener("change", () => {
       const isEnabled = paletteToggle.checked;
-      browser.storage.local.set({ disableWebsitePalette: !isEnabled });
+      chrome.storage.local.set({ disableWebsitePalette: !isEnabled });
       updateThemeGridState(isEnabled);
     });
   }
 
-  browser.storage.local.get(
+  chrome.storage.local.get(
     ["themePalette"],
     ({ themePalette = "original" }) => {
       setActiveTheme(themePalette);
@@ -865,18 +1088,18 @@ document.addEventListener("DOMContentLoaded", () => {
     opt.addEventListener("click", () => {
       if (opt.classList.contains("disabled")) return;
       const selectedTheme = opt.getAttribute("data-theme");
-      browser.storage.local.set({ themePalette: selectedTheme });
+      chrome.storage.local.set({ themePalette: selectedTheme });
       setActiveTheme(selectedTheme);
     });
   });
 
   const enableMasterToggle = document.getElementById("enableMasterToggle");
   if (enableMasterToggle) {
-    browser.storage.local.get(["enabled"], ({ enabled = true }) => {
+    chrome.storage.local.get(["enabled"], ({ enabled = true }) => {
       enableMasterToggle.checked = enabled;
     });
     enableMasterToggle.addEventListener("change", async () => {
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         enabled: enableMasterToggle.checked,
       });
     });
@@ -887,7 +1110,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const volumeBoostSelect = document.getElementById("volumeBoostSelect");
 
   if (autoQualityToggle && qualitySelect && volumeBoostSelect) {
-    browser.storage.local.get(
+    chrome.storage.local.get(
       ["autoQuality", "preferredQuality", "volumeBoost"],
       ({ autoQuality = false, preferredQuality = "1080", volumeBoost = 1 }) => {
         autoQualityToggle.checked = autoQuality;
@@ -902,17 +1125,17 @@ document.addEventListener("DOMContentLoaded", () => {
       const on = autoQualityToggle.checked;
       qualitySelect.disabled = !on;
       volumeBoostSelect.disabled = !on;
-      await browser.storage.local.set({ autoQuality: on });
+      await chrome.storage.local.set({ autoQuality: on });
     });
 
     qualitySelect.addEventListener("change", async () => {
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         preferredQuality: qualitySelect.value,
       });
     });
 
     volumeBoostSelect.addEventListener("change", async () => {
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         volumeBoost: Number(volumeBoostSelect.value),
       });
     });
@@ -920,7 +1143,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const screenshotToggle = document.getElementById("screenshotToggle");
   if (screenshotToggle) {
-    browser.storage.local.get(
+    chrome.storage.local.get(
       ["enableScreenshot"],
       ({ enableScreenshot = false }) => {
         screenshotToggle.checked = enableScreenshot;
@@ -928,7 +1151,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     screenshotToggle.addEventListener("change", () => {
       if (!screenshotToggle.checked) {
-        browser.storage.local.set({ enableScreenshot: false });
+        chrome.storage.local.set({ enableScreenshot: false });
         return;
       }
       screenshotToggle.checked = false;
@@ -937,7 +1160,7 @@ document.addEventListener("DOMContentLoaded", () => {
         cancelText: i18n("btn_cancel"),
         onConfirm: () => {
           screenshotToggle.checked = true;
-          browser.storage.local.set({ enableScreenshot: true });
+          chrome.storage.local.set({ enableScreenshot: true });
         },
       });
     });
@@ -973,7 +1196,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    browser.storage.local.get(
+    chrome.storage.local.get(
       ["ambientEnabled"],
       ({ ambientEnabled = false }) => {
         ambientToggle.checked = ambientEnabled;
@@ -982,7 +1205,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     ambientToggle.addEventListener("change", () => {
       if (!ambientToggle.checked) {
-        browser.storage.local.set({ ambientEnabled: false });
+        chrome.storage.local.set({ ambientEnabled: false });
         setAmbientInputsDisabled(true);
         return;
       }
@@ -993,7 +1216,7 @@ document.addEventListener("DOMContentLoaded", () => {
         onConfirm: () => {
           ambientToggle.checked = true;
           setAmbientInputsDisabled(false);
-          browser.storage.local.set({ ambientEnabled: true });
+          chrome.storage.local.set({ ambientEnabled: true });
         },
       });
     });
@@ -1037,7 +1260,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const input = document.getElementById(id);
     const label = document.getElementById(id + "Val");
     if (!input || !label) continue;
-    browser.storage.local.get([key], (r) => {
+    chrome.storage.local.get([key], (r) => {
       const v = typeof r[key] === "number" ? r[key] : fallback;
       input.value = String(Math.round(v / scale));
       label.textContent = format(v);
@@ -1045,7 +1268,7 @@ document.addEventListener("DOMContentLoaded", () => {
     input.addEventListener("input", () => {
       const v = Number(input.value) * scale;
       label.textContent = format(v);
-      browser.storage.local.set({ [key]: v });
+      chrome.storage.local.set({ [key]: v });
     });
   }
   ambientResetBtn?.addEventListener("click", () => {
@@ -1057,7 +1280,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (input) input.value = String(Math.round(fallback / scale));
       if (label) label.textContent = format(fallback);
     }
-    browser.storage.local.set(defaults);
+    chrome.storage.local.set(defaults);
   });
 
   const disableSearchHistoryToggle = document.getElementById(
@@ -1065,7 +1288,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   if (disableSearchHistoryToggle) {
-    browser.storage.local.get(
+    chrome.storage.local.get(
       ["disableSearchHistory"],
       ({ disableSearchHistory = false }) => {
         disableSearchHistoryToggle.checked = disableSearchHistory;
@@ -1073,7 +1296,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     disableSearchHistoryToggle.addEventListener("change", async () => {
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         disableSearchHistory: disableSearchHistoryToggle.checked,
       });
     });
@@ -1084,7 +1307,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   if (enableChatBlockingToggle) {
-    browser.storage.local.get(
+    chrome.storage.local.get(
       ["enableChatBlocking"],
       ({ enableChatBlocking = false }) => {
         enableChatBlockingToggle.checked = enableChatBlocking;
@@ -1092,8 +1315,27 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     enableChatBlockingToggle.addEventListener("change", async () => {
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         enableChatBlocking: enableChatBlockingToggle.checked,
+      });
+    });
+  }
+
+  const disableBlockButtonsToggle = document.getElementById(
+    "disableBlockButtonsToggle",
+  );
+
+  if (disableBlockButtonsToggle) {
+    chrome.storage.local.get(
+      ["disableBlockButtons"],
+      ({ disableBlockButtons = false }) => {
+        disableBlockButtonsToggle.checked = disableBlockButtons;
+      },
+    );
+
+    disableBlockButtonsToggle.addEventListener("change", async () => {
+      await chrome.storage.local.set({
+        disableBlockButtons: disableBlockButtonsToggle.checked,
       });
     });
   }
@@ -1103,7 +1345,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   if (hoverBlockButtonsToggle) {
-    browser.storage.local.get(
+    chrome.storage.local.get(
       ["blockButtonMode"],
       ({ blockButtonMode = "static" }) => {
         hoverBlockButtonsToggle.checked = blockButtonMode === "hover";
@@ -1111,7 +1353,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     hoverBlockButtonsToggle.addEventListener("change", async () => {
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         blockButtonMode: hoverBlockButtonsToggle.checked ? "hover" : "static",
       });
     });
@@ -1120,15 +1362,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const enableDanmakuToggle = document.getElementById("enableDanmakuToggle");
 
   if (enableDanmakuToggle) {
-    browser.storage.local.get(
-      ["enableDanmaku"],
-      ({ enableDanmaku = false }) => {
-        enableDanmakuToggle.checked = enableDanmaku;
-      },
-    );
+    chrome.storage.local.get(["enableDanmaku"], ({ enableDanmaku = false }) => {
+      enableDanmakuToggle.checked = enableDanmaku;
+    });
 
     enableDanmakuToggle.addEventListener("change", async () => {
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         enableDanmaku: enableDanmakuToggle.checked,
       });
     });
@@ -1139,14 +1378,14 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   if (disableActiveUsersToggle) {
-    browser.storage.local.get(
+    chrome.storage.local.get(
       ["disableActiveUsers"],
       ({ disableActiveUsers = false }) => {
         disableActiveUsersToggle.checked = disableActiveUsers;
       },
     );
     disableActiveUsersToggle.addEventListener("change", async () => {
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         disableActiveUsers: disableActiveUsersToggle.checked,
       });
     });
@@ -1157,14 +1396,14 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   if (enableKeyboardVolumeToggle) {
-    browser.storage.local.get(
+    chrome.storage.local.get(
       ["enableKeyboardVolume"],
       ({ enableKeyboardVolume = false }) => {
         enableKeyboardVolumeToggle.checked = enableKeyboardVolume;
       },
     );
     enableKeyboardVolumeToggle.addEventListener("change", async () => {
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         enableKeyboardVolume: enableKeyboardVolumeToggle.checked,
       });
     });
@@ -1180,7 +1419,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (enablePlatformRedirectToggle && platformPreferenceSelect) {
     const platformContent = document.getElementById("platformContent");
 
-    browser.storage.local.get(
+    chrome.storage.local.get(
       ["enablePlatformRedirect", "platformPreference"],
       ({ enablePlatformRedirect = false, platformPreference = "web" }) => {
         enablePlatformRedirectToggle.checked = enablePlatformRedirect;
@@ -1195,13 +1434,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     enablePlatformRedirectToggle.addEventListener("change", async () => {
       const enabled = enablePlatformRedirectToggle.checked;
-      await browser.storage.local.set({ enablePlatformRedirect: enabled });
+      await chrome.storage.local.set({ enablePlatformRedirect: enabled });
       platformContent.classList.toggle("section-content-disabled", !enabled);
       platformPreferenceSelect.disabled = !enabled;
     });
 
     platformPreferenceSelect.addEventListener("change", async () => {
-      await browser.storage.local.set({
+      await chrome.storage.local.set({
         platformPreference: platformPreferenceSelect.value,
       });
     });
@@ -1215,13 +1454,14 @@ document.addEventListener("DOMContentLoaded", () => {
     permissions: ["nativeMessaging"],
   });
 
+  bindListFilters();
   setupSubscriptionEvents();
   renderSubscriptions();
 
   setupIntegrations();
-  refreshOpenLapisStatus();
+  refreshMeshraniumStatus();
 
-  browser.storage.onChanged.addListener((changes, areaName) => {
+  chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName === "local" && changes.remoteSubscriptions) {
       renderSubscriptions();
     }

@@ -37,6 +37,32 @@ export function findUsernameEl() {
   return els[0] || null;
 }
 
+export function isMobilePlatform() {
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+}
+
+export function buildMeshraniumMobileUrl(content) {
+  const message = {
+    v: 1,
+    id: Math.random().toString(36).slice(2, 14),
+    origin: "mobile",
+    app: "meshranium",
+    action: "export_blocked_items",
+    payload: { source: { type: "blocked_items", content } },
+  };
+  const bytes = new TextEncoder().encode(JSON.stringify(message));
+  if (bytes.length > 100_000) return null;
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  const encoded = btoa(binary)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+  return `meshranium://meshranium/export_blocked_items?d=${encoded}`;
+}
+
 export function showCenterToast(message, options = {}) {
   const box = document.createElement("div");
   box.style.cssText = `

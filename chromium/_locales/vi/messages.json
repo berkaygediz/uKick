@@ -22,9 +22,6 @@
     "popup_filtering": {
         "message": "Lọc"
     },
-    "popup_status": {
-        "message": "Trạng thái"
-    },
     "popup_channels": {
         "message": "Kênh"
     },
@@ -151,12 +148,6 @@
     "options_sub_updating": {
         "message": "Đang đồng bộ hóa..."
     },
-    "options_sub_updated": {
-        "message": "Xong!"
-    },
-    "options_sub_update_error": {
-        "message": "Lỗi!"
-    },
     "alert_duplicate_url": {
         "message": "URL này đã tồn tại."
     },
@@ -211,23 +202,11 @@
     "btn_remove": {
         "message": "Xóa"
     },
-    "options_add_all": {
-        "message": "Thêm tất cả"
-    },
-    "suggestion_missing_items": {
-        "message": " mục còn thiếu trong danh sách được tải trước."
-    },
-    "suggestion_items_count": {
-        "message": " mục."
-    },
-    "error_loading_suggestions": {
-        "message": "Lỗi khi tải gợi ý:"
-    },
     "options_integrations": {
         "message": "Tích hợp"
     },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
+    "int_meshranium_exp": {
+        "message": "Meshranium"
     },
     "int_action_documentize": {
         "message": "Tài liệu hóa"
@@ -253,21 +232,6 @@
     "int_config_title": {
         "message": "Cấu hình"
     },
-    "int_config_desktop": {
-        "message": "Máy tính để bàn"
-    },
-    "int_config_desktop_li1": {
-        "message": "Đã cài đặt ứng dụng phiên bản mới nhất"
-    },
-    "int_config_desktop_li2": {
-        "message": "Đã đăng ký máy chủ nhắn tin gốc"
-    },
-    "int_config_mobile": {
-        "message": "Di động"
-    },
-    "int_config_mobile_p": {
-        "message": "Ứng dụng OpenLapis Connect sắp ra mắt."
-    },
     "overlay_users": {
         "message": "Người dùng"
     },
@@ -290,15 +254,6 @@
     },
     "btn_unblock_category": {
         "message": "Hiện danh mục"
-    },
-    "platform_web": {
-        "message": "Web (kick.com)"
-    },
-    "platform_webos": {
-        "message": "webOS (webos.kick.com)"
-    },
-    "platform_tizen": {
-        "message": "Tizen (tizen.kick.com)"
     },
     "options_screenshot": {
         "message": "Ảnh chụp màn hình"
@@ -377,5 +332,104 @@
     },
     "btn_reset_defaults": {
         "message": "Đặt lại mặc định"
+    },
+    "int_soon": {
+        "message": "Sắp ra mắt"
+    },
+    "int_btn_mobile": {
+        "message": "Gửi (Điện thoại)"
+    },
+    "int_status_connected": {
+        "message": "Đã kết nối Meshranium Connect."
+    },
+    "int_status_no_permission": {
+        "message": "Quyền Native Messaging chưa được cấp."
+    },
+    "int_status_host_missing": {
+        "message": "Native host chưa được cài đặt hoặc cấp quyền."
+    },
+    "int_status_mobile": {
+        "message": "Truyền di động đã sẵn sàng."
+    },
+    "int_config_desktop": {
+        "message": "Máy tính"
+    },
+    "int_config_desktop_li1": {
+        "message": "Cài Meshranium Connect trên máy tính này"
+    },
+    "int_config_desktop_li2": {
+        "message": "Khởi chạy và giữ nó trong khay hệ thống"
+    },
+    "int_config_desktop_li3": {
+        "message": "Tiện ích này tự động kết nối với nó"
+    },
+    "int_config_mobile": {
+        "message": "Điện thoại"
+    },
+    "int_config_mobile_p": {
+        "message": "Cài Meshranium Mobile trên điện thoại"
+    },
+    "int_config_mobile_li2": {
+        "message": "Ghép nối một lần bằng mã từ Meshranium Connect"
+    },
+    "int_state_online": {
+        "message": "Đã kết nối"
+    },
+    "int_state_offline": {
+        "message": "Chưa kết nối"
+    },
+    "int_state_disabled": {
+        "message": "Tắt"
+    },
+    "int_state_checking": {
+        "message": "Đang kiểm tra..."
+    },
+
+    "options_export_subs": {
+        "message": "Xuất đăng ký"
+    },
+
+    "options_import_subs": {
+        "message": "Nhập đăng ký"
+    },
+
+    "alert_sub_import_success": {
+        "message": "Đã nhập đăng ký."
+    },
+
+    "alert_sub_import_invalid": {
+        "message": "Tệp đăng ký không hợp lệ."
+    },
+
+    "options_sort_default": {
+        "message": "Mặc định"
+    },
+
+    "options_sort_az": {
+        "message": "A-Z"
+    },
+
+    "options_sort_za": {
+        "message": "Z-A"
+    },
+
+    "options_add_tag": {
+        "message": "Thêm thẻ"
+    },
+
+    "options_search": {
+        "message": "Tìm kiếm..."
+    },
+
+    "sub_type_channels": {
+        "message": "Kênh"
+    },
+
+    "sub_type_categories": {
+        "message": "Danh mục"
+    },
+
+    "sub_type_tags": {
+        "message": "Thẻ"
     }
 }

@@ -22,9 +22,6 @@
     "popup_filtering": {
         "message": "Penyaringan"
     },
-    "popup_status": {
-        "message": "Status"
-    },
     "popup_channels": {
         "message": "Kanal"
     },
@@ -151,12 +148,6 @@
     "options_sub_updating": {
         "message": "Menyinkronkan..."
     },
-    "options_sub_updated": {
-        "message": "Selesai!"
-    },
-    "options_sub_update_error": {
-        "message": "Kesalahan!"
-    },
     "alert_duplicate_url": {
         "message": "URL ini sudah ada."
     },
@@ -211,23 +202,11 @@
     "btn_remove": {
         "message": "Hapus"
     },
-    "options_add_all": {
-        "message": "Tambah semua"
-    },
-    "suggestion_missing_items": {
-        "message": " item yang hilang dalam daftar yang dimuat sebelumnya."
-    },
-    "suggestion_items_count": {
-        "message": " item."
-    },
-    "error_loading_suggestions": {
-        "message": "Kesalahan memuat saran:"
-    },
     "options_integrations": {
         "message": "Integrasi"
     },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
+    "int_meshranium_exp": {
+        "message": "Meshranium"
     },
     "int_action_documentize": {
         "message": "Dokumentasikan"
@@ -253,21 +232,6 @@
     "int_config_title": {
         "message": "Konfigurasi"
     },
-    "int_config_desktop": {
-        "message": "Desktop"
-    },
-    "int_config_desktop_li1": {
-        "message": "Aplikasi versi terbaru diinstal"
-    },
-    "int_config_desktop_li2": {
-        "message": "Host perpesanan native terdaftar"
-    },
-    "int_config_mobile": {
-        "message": "Seluler"
-    },
-    "int_config_mobile_p": {
-        "message": "Aplikasi OpenLapis Connect segera hadir."
-    },
     "overlay_users": {
         "message": "Pengguna"
     },
@@ -290,15 +254,6 @@
     },
     "btn_unblock_category": {
         "message": "Tampilkan kategori"
-    },
-    "platform_web": {
-        "message": "Web (kick.com)"
-    },
-    "platform_webos": {
-        "message": "webOS (webos.kick.com)"
-    },
-    "platform_tizen": {
-        "message": "Tizen (tizen.kick.com)"
     },
     "options_screenshot": {
         "message": "Tangkapan Layar"
@@ -377,5 +332,104 @@
     },
     "btn_reset_defaults": {
         "message": "Atur ulang ke default"
+    },
+    "int_soon": {
+        "message": "Segera"
+    },
+    "int_btn_mobile": {
+        "message": "Kirim (Ponsel)"
+    },
+    "int_status_connected": {
+        "message": "Meshranium Connect terhubung."
+    },
+    "int_status_no_permission": {
+        "message": "Izin Native Messaging tidak diberikan."
+    },
+    "int_status_host_missing": {
+        "message": "Native host tidak terpasang atau tidak diizinkan."
+    },
+    "int_status_mobile": {
+        "message": "Transfer seluler siap."
+    },
+    "int_config_desktop": {
+        "message": "Desktop"
+    },
+    "int_config_desktop_li1": {
+        "message": "Pasang Meshranium Connect di komputer ini"
+    },
+    "int_config_desktop_li2": {
+        "message": "Jalankan dan biarkan di baki sistem"
+    },
+    "int_config_desktop_li3": {
+        "message": "Ekstensi ini terhubung otomatis"
+    },
+    "int_config_mobile": {
+        "message": "Ponsel"
+    },
+    "int_config_mobile_p": {
+        "message": "Pasang Meshranium Mobile di ponsel"
+    },
+    "int_config_mobile_li2": {
+        "message": "Pasangkan sekali dengan kode dari Meshranium Connect"
+    },
+    "int_state_online": {
+        "message": "Terhubung"
+    },
+    "int_state_offline": {
+        "message": "Tidak terhubung"
+    },
+    "int_state_disabled": {
+        "message": "Nonaktif"
+    },
+    "int_state_checking": {
+        "message": "Memeriksa..."
+    },
+
+    "options_export_subs": {
+        "message": "Ekspor langganan"
+    },
+
+    "options_import_subs": {
+        "message": "Impor langganan"
+    },
+
+    "alert_sub_import_success": {
+        "message": "Langganan diimpor."
+    },
+
+    "alert_sub_import_invalid": {
+        "message": "Berkas langganan tidak valid."
+    },
+
+    "options_sort_default": {
+        "message": "Bawaan"
+    },
+
+    "options_sort_az": {
+        "message": "A-Z"
+    },
+
+    "options_sort_za": {
+        "message": "Z-A"
+    },
+
+    "options_add_tag": {
+        "message": "Tambah tag"
+    },
+
+    "options_search": {
+        "message": "Cari..."
+    },
+
+    "sub_type_channels": {
+        "message": "Saluran"
+    },
+
+    "sub_type_categories": {
+        "message": "Kategori"
+    },
+
+    "sub_type_tags": {
+        "message": "Tag"
     }
 }
